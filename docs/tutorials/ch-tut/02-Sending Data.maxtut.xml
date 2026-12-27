@@ -74,7 +74,7 @@
 <h2>Target</h2>
 <p>Which users or rooms receive the data (or can see the published data).</p>
 <ul>
-<b>all:</b> data is sent to all users  <br />
+<b>all:</b> data is sent to all users in your space  <br />
 <b>[roomname]:</b> data is sent to all users in a room  <br />
 <b>[username]:</b> data is sent to a specific user  <br />
 </ul>
@@ -118,7 +118,7 @@
 
 <p>You might have noticed that all the modes in the max patch are all 'push' mode. Push mode means that the data is sent to the target, and the target does not need to do anything to receive the data -- this will be the simplest way to check if the data is being sent to the right place. In a later tutorial, we will see how to use the 'publish' mode.</p>
 
-<p>You might have also noticed that all the targets are all 'all'. 'All' means that the data is sent to all users. In a later tutorial, we will see how to use 'rooms' and use them as targets.</p>
+<p>You might have also noticed that all the targets are all 'all'. 'All' means that the data is sent to all users in your space (see <link type="tutorial" module="max" name="01-Getting Connected">Tutorial 01</link>). In a later tutorial, we will see how to use 'rooms' and use them as targets.</p>
 
 <p>The Web Interface has some Event and Control messages set to 'publish' and with specific roomnames. You will be able to observe and join rooms in the next tutorial to see how to use the 'publish' mode with rooms.</p>
 

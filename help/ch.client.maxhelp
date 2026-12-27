@@ -663,12 +663,12 @@
 									"bubble" : 1,
 									"bubblepoint" : 0.2,
 									"id" : "obj-15",
-									"linecount" : 11,
+									"linecount" : 13,
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 365.0, 138.0, 195.0, 158.0 ],
-									"text" : "Connect to Server by click 'Connect'\n\nOnce connected, Max Console will print \"You're in Namespace...\"\n\nOnce connected, you can change your Username (by Clicking on the 'Username:\" button) or Disconnect."
+									"patching_rect" : [ 365.0, 138.0, 195.0, 185.0 ],
+									"text" : "Connect to Server by click 'Connect'\n\nOnce connected, Max Console will print \"You're in Namespace...\" and your space.\n\nOnce connected, you can change your Username or Space (by clicking on their buttons) or Disconnect."
 								}
 
 							}

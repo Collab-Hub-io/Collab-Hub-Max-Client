@@ -76,15 +76,15 @@
 , 			{
 				"box" : 				{
 					"id" : "obj-4",
-					"linecount" : 3,
+					"linecount" : 4,
 					"maxclass" : "comment",
 					"numinlets" : 1,
 					"numoutlets" : 0,
-					"patching_rect" : [ 413.0, 183.5, 226.0, 47.0 ],
+					"patching_rect" : [ 413.0, 183.5, 226.0, 60.0 ],
 					"presentation" : 1,
-					"presentation_linecount" : 3,
-					"presentation_rect" : [ 413.0, 183.5, 226.0, 47.0 ],
-					"text" : "Try connecting to server.\nDisconnect from the server.\nChange your username."
+					"presentation_linecount" : 4,
+					"presentation_rect" : [ 413.0, 183.5, 226.0, 60.0 ],
+					"text" : "Try connecting to server.\nDisconnect from the server.\nChange your username.\nJoin another space."
 				}
 
 			}

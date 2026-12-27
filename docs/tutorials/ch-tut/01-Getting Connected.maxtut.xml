@@ -27,6 +27,7 @@
 <li>the 'Connect' button will change to 'Disconnect'.</li>
 <li>a 'serverMessage' should appear in the Max Console, with version number of the server. </li>
 <li>a 'Username' button with your current username. </li>
+<li>a 'Space' button with the space you are in. </li>
 </ul>
 
 <b>You are now connected to the server with your username.</b>
@@ -50,6 +51,26 @@
 <illustration><img src="images/01e_CH-Client-Servers.png"  width="50%" />Dialog for Server Address input</illustration>
 
 <br />
+<h2>Choosing a Space</h2>
+<p>A <b>space</b> is a separate area on the server for a group of people. You only see and hear the people who are in the same space as you: users, rooms, chat, controls, and events are not shared between spaces. To work together, everyone needs to connect to the same server and the same space.</p>
+<p>The <m>Space</m> button, under your username, shows the space that the <o>CH-Client</o> module joins. The usual one is <b>hub</b>, which is open to everyone.</p>
+<p>To join another space:</p>
+<ul>
+<li>Click on the <m>Space</m> button. A dialog window will appear.</li>
+<li>Type the name of the space, such as <b>hub</b> or <b>s/fancy-koala-1324</b>. You can also paste the web address of the space.</li>
+<li>Click on '<m>OK</m>'. If you are connected, the module reconnects in the new space. If not, click on the <m>Connect</m> button.</li>
+</ul>
+<illustration><img src="images/01f_CH-Client_Choose_Space.png" width="50%" />Dialog for Space input</illustration>
+<p>The 'serverMessage' in the Max Console names the space you joined: "You're in Namespace /hub". The module remembers your space the next time you open it.</p>
+<p>If the server does not let you in, the <m>Space</m> button shows the reason, for example that there is no such space or that the space has ended. Check the name, and check that you are on the right server.</p>
+<techdetail><p>Pasting a web address only changes the space, not the server. If the space is on another server, change the server address too (see above).</p></techdetail>
+<techdetail><p>Spaces used to be called <b>namespaces</b>. You will still see that word in the Max Console and in the package's config.json file, where <b>namespace</b> is the setting for your space.</p></techdetail>
+
+<h2>Starting your own Space</h2>
+<p>You can start a space for your own group in a web browser, at <a href="https://server.collab-hub.io/start/">https://server.collab-hub.io/start/</a>. You do not need an account. The page gives you a link to share, with a name such as <b>s/fancy-koala-1324</b>. Everyone types that name, or pastes the link, with the <m>Space</m> button.</p>
+<p>A space started without an account ends 7 days after your last visit to it from the same web browser. To keep it longer, go back to the page where you started it and click on '<m>Keep this space</m>', which lets you make an account.</p>
+
+<br />
 <h2>Disconnecting from the server</h2>
 <p>To disconnect from the server, click on the <m>Disconnect</m> button. </p>
 
@@ -61,7 +82,7 @@
 <br />
 
 <Summary><h2>Summary</h2>
-<p>The Collab-Hub Client Module is the module that connects you to the server. It is the only module which can connect to the server. All other modules receive information from the CH-Client module. After the client module connects, you can change your username and send a 'simple chat' message to all users.</p>
+<p>The Collab-Hub Client Module is the module that connects you to the server. It is the only module which can connect to the server. All other modules receive information from the CH-Client module. After the client module connects, you can change your username, choose a space, and send a 'simple chat' message to all users in your space.</p>
 </Summary>
 
 

@@ -9,6 +9,7 @@
 	
 	<description>
 	When using Collab-Hub, only one instance of the CH-Client module is needed. If you have more than one instance of the CH-Client module, disable all but one of them.
+	The Space button shows the space this client joins. Only people in the same space can see and send data to each other. Click the button to type the name of another space, such as hub or s/fancy-koala-1324. Spaces used to be called namespaces.
 	<illustration><img src="images/CH-Client-Module.png" /></illustration>
 	</description>
 	

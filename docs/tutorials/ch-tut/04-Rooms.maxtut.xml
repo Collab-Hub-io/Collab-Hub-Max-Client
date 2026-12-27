@@ -28,6 +28,9 @@
   <p>All message types (Control, Event, and Chat) can be routed to rooms.</p>
   <p>When you create a room, you are automatically joined to the room. If you are last to leave the room, the room is deleted.</p>
 
+  <h2>Rooms and Spaces</h2>
+  <p>Rooms are inside a <b>space</b>. You are in one space at a time, and you choose it with the <m>Space</m> button on the <o>CH-Client</o> module (see <link type="tutorial" module="max" name="01-Getting Connected">Tutorial 01</link>). Within that space, you can join several rooms. A room '123' in one space is not connected to a room '123' in another space.</p>
+
   <illustration>
     <img src="images/04-Rooms.png" width="70%"/>
 Create, Join, and Leave rooms with the <o>CH-Rooms</o> module.</illustration>

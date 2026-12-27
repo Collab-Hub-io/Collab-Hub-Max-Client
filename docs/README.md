@@ -50,6 +50,7 @@ The **CH-Client** module is the bare minimum needed to connect to Collab-Hub. It
 
 - **Enabled/Disabled:** Click to enable or disable the module.
 - **Change Username:** Click to change username from the automatically generated username (e.g. User000) to something else.
+- **Space:** Shows the space (namespace) this client joins. Click it to type another one, such as `hub`, `osu` or `s/fancy-koala-1324`, or paste the space's web address. If the client is connected, it reconnects in the new space. The choice is saved in `config.json`.
 - **Connect:** Toggle the Connect button to connect/disconnect from the Collab-Hub server.
 - **Connect Status:** The LED next to the **Connect** button will light up to confirm a successful connection.
 - **Flags:** Toggling the **Flags** button on/off determines whether or not incoming controls and events are prepended with a username flag (e.g. for routing purposes).
@@ -272,7 +273,7 @@ Users can initialize some settings at the time of connection by changing entries
         "server": ""
     }
 
-- **namespace:** The default Collab-Hub collective namespace is "hub". This should not be changed unless you are provided with a namespace by the Collab-Hub developers. Contact us if you think you or your group may have a need for your own namespace.
+- **namespace:** The default Collab-Hub collective namespace is "hub". You can also change this with the **Space** button on the CH-Client module. Contact us if you think you or your group may have a need for your own namespace.
 - **username:** By default, a random username is assigned in the format 'User000' if this entry is empty. You can have your username set to something else at the time of connection by entering it here (assuming that the username is not already in use by someone else). Usernames can always be changed after connection from within Max.
 - **server:** This is should only be changed for personal debugging purposes. At the moment, there are no other Collab-Hub servers (out in the wild).
 
