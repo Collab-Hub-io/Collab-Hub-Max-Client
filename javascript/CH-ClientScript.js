@@ -12,14 +12,24 @@ const http = require("http"),
   io = require("socket.io-client"),
   rawConfig = require("./config.json");
 
-const namespace =
-  typeof rawConfig.namespace === "string" && rawConfig.namespace.trim() !== ""
-    ? rawConfig.namespace.trim().replace(/^\/+/, "") // strip leading slashes
-    : "hub";
+// The space (namespace) to join, such as "hub" or "s/fancy-koala-1324". The web
+// address of a space works too: "https://<server>/s/fancy-koala-1324".
+const cleanNamespace = (value) => {
+  const name = (typeof value === "string" ? value : "")
+    .trim()
+    .replace(/^https?:\/\/[^/]*/i, "") // the server is set separately
+    .replace(/[?#].*$/, "")
+    .replace(/^\/+|\/+$/g, "");
+  // Guest spaces always have lowercase names.
+  if (/^s\//i.test(name)) return name.toLowerCase().replace(/\/manage$/, "");
+  return name || "hub";
+};
+
+const namespace = cleanNamespace(rawConfig.namespace);
 
 let server =
   typeof rawConfig.server === "string" && rawConfig.server.trim() !== ""
-    ? rawConfig.server.trim()
+    ? rawConfig.server.trim().replace(/\/+$/, "")
     : "http://localhost:3000";
 
 // Ensure server has protocol
@@ -42,6 +52,7 @@ let authState = {
 };
 
 const AUTH_ERROR_PATTERN = /(token|auth|credential)/i;
+const REQUEST_TIMEOUT_MS = 10000;
 
 const emitAuthStatus = (status, detail) => {
   console.log(`[auth] ${status}: ${detail}`);
@@ -92,12 +103,35 @@ const requestJson = (urlString, method, body) =>
       },
     );
 
-    req.on("error", reject);
+    req.on("error", (err) => {
+      // No answer, unlike an answer that says no.
+      err.unreachable = true;
+      reject(err);
+    });
+    req.setTimeout(REQUEST_TIMEOUT_MS, () =>
+      req.destroy(new Error("the server did not answer")),
+    );
     if (payload.length > 0) {
       req.write(payload);
     }
     req.end();
   });
+
+// Repeats a login step until the server answers, so that a client which starts
+// before its server still logs in.
+const untilAnswered = async (step) => {
+  for (let delay = 1000; ; delay = Math.min(delay * 2, 5000)) {
+    try {
+      return await step();
+    } catch (err) {
+      if (!err.unreachable) throw err;
+      const message = err.message || err.code;
+      emitAuthStatus("waiting_for_server", message);
+      max.outlet("error", `connect_error: ${message}`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+};
 
 const loginWithConfiguredCredentials = async () => {
   if (!passwordAuthEnabled) {
@@ -210,6 +244,14 @@ const refreshSocketSession = async () => {
   return true;
 };
 
+// Why the server refused this space, or "" for any other connection problem.
+// The client does not try again by itself after a refusal.
+const refusalReason = (err) => {
+  const message = String((err && err.message) || "");
+  if (message === "Invalid namespace") return "No such space on this server";
+  return err && err.data && err.data.code ? message : "";
+};
+
 const applySocketAuth = (socket) => {
   socket.io.opts.query = { username: socketUsername };
   socket.auth = authState.accessToken ? { token: authState.accessToken } : {};
@@ -218,7 +260,7 @@ const applySocketAuth = (socket) => {
 const bootstrapSocketConnection = async (socket) => {
   try {
     if (!authState.accessToken) {
-      await establishInitialSession();
+      await untilAnswered(establishInitialSession);
     }
   } catch (err) {
     const message = err && err.message ? err.message : String(err);
@@ -271,6 +313,11 @@ const socket = (() => {
       if (
         !AUTH_ERROR_PATTERN.test(String(err && err.message ? err.message : err))
       ) {
+        const reason = refusalReason(err);
+        if (reason) {
+          console.log(`Could not join ${namespace} on ${server}: ${reason}`);
+          max.outlet("spaceError", reason);
+        }
         return;
       }
 
@@ -280,9 +327,9 @@ const socket = (() => {
 
       authRecoveryInFlight = true;
       try {
-        const refreshed = await refreshSocketSession();
+        const refreshed = await untilAnswered(refreshSocketSession);
         if (!refreshed) {
-          await establishInitialSession();
+          await untilAnswered(establishInitialSession);
         }
         if (!authState.accessToken) {
           emitAuthStatus(
@@ -317,9 +364,45 @@ const socket = (() => {
   }
 })();
 
-// inside CH-ClientScript.js
-// const socket = io("https://ch-server.herokuapp.com/hub");
-console.log(socket);
+// Each control goes out at most once per interval, separately from the others.
+// Only its latest value waits: for the interval to pass, or for a connection.
+const CONTROL_INTERVAL_MS = 30;
+const paced = new Map();
+
+const startInterval = (key, control) => {
+  control.timer = setTimeout(() => {
+    control.timer = null;
+    if (!control.latest) paced.delete(key);
+    else if (socket.connected) sendLatest(key, control);
+  }, CONTROL_INTERVAL_MS);
+};
+
+const sendLatest = (key, control) => {
+  socket.emit("control", control.latest);
+  control.latest = null;
+  if (!control.timer) startInterval(key, control);
+};
+
+const sendControl = (outgoing) => {
+  const key = JSON.stringify([outgoing.mode, outgoing.target, outgoing.header]);
+  const control = paced.get(key) || { latest: null, timer: null };
+  paced.set(key, control);
+  control.latest = outgoing;
+  if (!control.timer && socket.connected) sendLatest(key, control);
+};
+
+const sendWaitingControls = () => {
+  if (!socket.connected) return;
+  for (const [key, control] of paced) {
+    if (control.latest) sendLatest(key, control);
+  }
+};
+
+// Sends anything else right away, after the control values that came before it.
+const sendNow = (name, outgoing) => {
+  sendWaitingControls();
+  socket.emit(name, outgoing);
+};
 
 let senderFlag = false,
   controlDetail = false,
@@ -332,9 +415,9 @@ const maxHandlers = {
   // Messages from Max to CH-Server
 
   thisClient: (maxInstance) => {
-    if (!clients.contains(maxInstance)) {
+    if (!clients.includes(maxInstance)) {
       clients.push(maxInstance);
-      maxoutlet("clients", clients);
+      max.outlet("clients", ...clients);
     }
   },
 
@@ -392,11 +475,11 @@ const maxHandlers = {
       outgoing.target = args[0];
       outgoing.header = args[1];
       outgoing.values = args.slice(2);
-      socket.emit("control", outgoing);
+      sendControl(outgoing);
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
-      socket.emit("event", outgoing);
+      sendNow("event", outgoing);
     }
   },
 
@@ -405,11 +488,12 @@ const maxHandlers = {
     if (args.length > 2) {
       outgoing.target = args[0];
       outgoing.header = args[1];
-      ((outgoing.values = args.slice(2)), socket.emit("control", outgoing));
+      outgoing.values = args.slice(2);
+      sendControl(outgoing);
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
-      socket.emit("event", outgoing);
+      sendNow("event", outgoing);
     }
   },
 
@@ -432,7 +516,7 @@ const maxHandlers = {
         chat: message,
       };
 
-      socket.emit("chat", outgoing);
+      sendNow("chat", outgoing);
     } catch (err) {
       maxErrorHandler("Chat error: " + (err.message || err));
     }
@@ -458,7 +542,7 @@ const maxHandlers = {
 
   clearControl: (header) => {
     let outgoing = { header: header };
-    socket.emit("clearControl", outgoing);
+    sendNow("clearControl", outgoing);
     socket.emit("getMyControls");
   },
 
@@ -490,12 +574,12 @@ const maxHandlers = {
 
   joinRoom: (roomName) => {
     let outgoing = { room: roomName };
-    socket.emit("joinRoom", outgoing);
+    sendNow("joinRoom", outgoing);
   },
 
   leaveRoom: (roomName) => {
     let outgoing = { room: roomName };
-    socket.emit("leaveRoom", outgoing);
+    sendNow("leaveRoom", outgoing);
   },
 
   getAvailableRooms: () => {
@@ -531,6 +615,8 @@ max.addHandlers(maxHandlers);
 // Handling connect/disconnect
 socket.on("connect", () => {
   max.outlet("connected", 1);
+  // After what socket.io itself kept, such as rooms to join.
+  setImmediate(sendWaitingControls);
 });
 
 // This function is only useful if the disconnect comes from the server
@@ -708,4 +794,5 @@ socket.on("chat", (incoming) => {
   max.outlet("chat", `${sender}: ${message}`);
 });
 
+max.outlet("currentSpace", namespace);
 bootstrapSocketConnection(socket);
