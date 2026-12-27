@@ -313,12 +313,27 @@ Users can initialize some settings at the time of connection by changing entries
   - CH-Client has a Space button for typing the space (namespace) to join. It is saved in `config.json`.
   - CH-Client says on the Space button when the server refuses a space.
   - CH-Client opens with the server saved in `config.json` instead of always going back to https://server.collab-hub.io.
-  - Controls are limited one by one (each at most every 30 ms), so moving several at once no longer loses any. Events, chat and room messages are not limited.
+  - Controls are limited one by one (each about every 30 ms), so moving several at once no longer loses any. Events, chat and room messages are not limited.
+  - Chords arrive complete: a control can send up to 12 values at once before its limit applies. In a long, dense stream of notes, give each voice or pitch its own header, because beyond the limit only the latest value is sent.
+  - Controls that move at the same time travel in one message, when the hub supports it.
   - After a lost connection, only the latest value of each control is sent, not every value in between.
+  - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.
   - The server window opens at the size of its contents.
   - The `thisClient` message no longer stops the client script.
+  - The client logs in as a guest, or with the `username` and `password` in `config.json`. Servers without logins still work.
+  - The tutorials, help and reference pages explain Spaces, with new pictures of CH-Client.
+  - Updated the connection library, socket.io-client, from 4.0.0 to 4.8.4.
+
+- #0.3.9
+  - Tidied how CH-Client sets itself up when it opens.
+
+- #0.3.7
+  - CH-Client outputs every room with its members (`allRoomDetails`, `allRoomsView` and `allRoomsUmenu`).
+  - New module: ch.web, which shows the web client inside Max.
+  - New simple send-and-receive patch.
+  - Help for ch.timer and ch.web, and pictures in the reference pages.
 
 - #0.3.6
   - CH-Client now has interface to change server url.

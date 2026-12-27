@@ -254,7 +254,9 @@ const refusalReason = (err) => {
 
 const applySocketAuth = (socket) => {
   socket.io.opts.query = { username: socketUsername };
-  socket.auth = authState.accessToken ? { token: authState.accessToken } : {};
+  // Asks the hub whether it takes several controls in one message.
+  socket.auth = { controlsTogether: true };
+  if (authState.accessToken) socket.auth.token = authState.accessToken;
 };
 
 const bootstrapSocketConnection = async (socket) => {
@@ -364,44 +366,126 @@ const socket = (() => {
   }
 })();
 
-// Each control goes out at most once per interval, separately from the others.
-// Only its latest value waits: for the interval to pass, or for a connection.
+// Each control has its own limit: on average one value per interval, and up to
+// CONTROL_BURST values at once, so the notes of a chord all go out. Beyond that
+// only its latest value waits: for its turn, or for a connection.
 const CONTROL_INTERVAL_MS = 30;
+const CONTROL_BURST = 12;
+const MAX_IDLE_CONTROLS = 1000;
 const paced = new Map();
+// Values that leave together at the end of this moment, in order.
+let outbox = [];
+// Controls one message can carry, or 0 when the hub takes them one by one.
+let controlsTogether = 0;
+let turnTimer = null;
 
-const startInterval = (key, control) => {
-  control.timer = setTimeout(() => {
-    control.timer = null;
-    if (!control.latest) paced.delete(key);
-    else if (socket.connected) sendLatest(key, control);
-  }, CONTROL_INTERVAL_MS);
+// When this control may send its next value.
+const turnOf = (control) =>
+  control.paidUntil - CONTROL_INTERVAL_MS * (CONTROL_BURST - 1);
+
+const sendOutbox = () => {
+  const values = outbox;
+  outbox = [];
+  if (!socket.connected) {
+    // The connection dropped just now. Only the latest value of each waits.
+    for (const { control, outgoing } of values.reverse()) {
+      control.latest = control.latest || outgoing;
+    }
+    return;
+  }
+  const controls = values.map(({ outgoing }) => outgoing);
+  if (controlsTogether > 1 && controls.length > 1) {
+    for (let i = 0; i < controls.length; i += controlsTogether) {
+      socket.emit("controls", {
+        controls: controls.slice(i, i + controlsTogether),
+      });
+    }
+  } else {
+    controls.forEach((outgoing) => socket.emit("control", outgoing));
+  }
 };
 
-const sendLatest = (key, control) => {
-  socket.emit("control", control.latest);
+const sendLatest = (control) => {
+  if (outbox.length === 0) setImmediate(sendOutbox);
+  outbox.push({ control, outgoing: control.latest });
   control.latest = null;
-  if (!control.timer) startInterval(key, control);
+  control.paidUntil =
+    Math.max(control.paidUntil, Date.now()) + CONTROL_INTERVAL_MS;
+};
+
+// Sends the controls whose turn it is. Those whose turn is less than half an
+// interval away go along, so that they share a message.
+const takeTurns = () => {
+  turnTimer = null;
+  if (!socket.connected) return;
+  const soon = Date.now() + CONTROL_INTERVAL_MS / 2;
+  for (const control of paced.values()) {
+    if (control.latest && turnOf(control) <= soon) sendLatest(control);
+  }
+  scheduleTurns();
+};
+
+const scheduleTurns = () => {
+  if (turnTimer || !socket.connected) return;
+  let next = Infinity;
+  for (const control of paced.values()) {
+    if (control.latest) next = Math.min(next, turnOf(control));
+  }
+  if (next < Infinity) {
+    turnTimer = setTimeout(takeTurns, Math.max(1, next - Date.now()));
+  }
+};
+
+const forgetIdleControls = () => {
+  const now = Date.now();
+  for (const [key, control] of paced) {
+    if (!control.latest && control.paidUntil < now) paced.delete(key);
+  }
 };
 
 const sendControl = (outgoing) => {
   const key = JSON.stringify([outgoing.mode, outgoing.target, outgoing.header]);
-  const control = paced.get(key) || { latest: null, timer: null };
-  paced.set(key, control);
+  let control = paced.get(key);
+  if (!control) {
+    if (paced.size >= MAX_IDLE_CONTROLS) forgetIdleControls();
+    control = { latest: null, paidUntil: 0 };
+    paced.set(key, control);
+  }
+  const waiting = control.latest !== null;
   control.latest = outgoing;
-  if (!control.timer && socket.connected) sendLatest(key, control);
+  if (waiting || !socket.connected) return;
+  if (turnOf(control) <= Date.now()) sendLatest(control);
+  else scheduleTurns();
 };
 
 const sendWaitingControls = () => {
   if (!socket.connected) return;
-  for (const [key, control] of paced) {
-    if (control.latest) sendLatest(key, control);
+  for (const control of paced.values()) {
+    if (control.latest) sendLatest(control);
   }
+  sendOutbox();
 };
 
 // Sends anything else right away, after the control values that came before it.
 const sendNow = (name, outgoing) => {
   sendWaitingControls();
   socket.emit(name, outgoing);
+};
+
+let wasConnected = false;
+const announcedEvents = new Set();
+
+// An event means "now", so one that happens during a dropout is not sent late.
+// The first publish of an event only announces it, so that one can wait.
+const sendEvent = (outgoing) => {
+  const announces =
+    outgoing.mode === "publish" && !announcedEvents.has(outgoing.header);
+  if (wasConnected && !socket.connected && !announces) {
+    maxErrorHandler(`Not connected: event ${outgoing.header} was not sent.`);
+    return;
+  }
+  if (outgoing.mode === "publish") announcedEvents.add(outgoing.header);
+  sendNow("event", outgoing);
 };
 
 let senderFlag = false,
@@ -479,7 +563,7 @@ const maxHandlers = {
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
-      sendNow("event", outgoing);
+      sendEvent(outgoing);
     }
   },
 
@@ -493,7 +577,7 @@ const maxHandlers = {
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
-      sendNow("event", outgoing);
+      sendEvent(outgoing);
     }
   },
 
@@ -566,6 +650,7 @@ const maxHandlers = {
 
   clearEvent: (header) => {
     let outgoing = { header: header };
+    announcedEvents.delete(header);
     socket.emit("clearEvent", outgoing);
     socket.emit("getMyEvents");
   },
@@ -614,6 +699,7 @@ max.addHandlers(maxHandlers);
 
 // Handling connect/disconnect
 socket.on("connect", () => {
+  wasConnected = true;
   max.outlet("connected", 1);
   // After what socket.io itself kept, such as rooms to join.
   setImmediate(sendWaitingControls);
@@ -622,7 +708,13 @@ socket.on("connect", () => {
 // This function is only useful if the disconnect comes from the server
 socket.on("disconnect", (reason) => {
   console.log("Socket disconnected:", reason);
+  controlsTogether = 0;
   max.outlet("connected", 0);
+});
+
+// The hub answers that it takes up to this many controls in one message.
+socket.on("ch:controls-together", (data) => {
+  controlsTogether = Math.floor(Number(data && data.max)) || 0;
 });
 
 // --------------------

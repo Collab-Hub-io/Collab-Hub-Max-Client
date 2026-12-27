@@ -17,6 +17,6 @@
   },
   "homepage": "https://github.com/ersheff/Collab-Hub-Client#readme",
   "dependencies": {
-    "socket.io-client": "^4.0.0"
+    "socket.io-client": "^4.8.4"
   }
 }
