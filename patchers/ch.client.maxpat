@@ -134,7 +134,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 77.0, 57.0, 1203.0, 759.0 ],
+                        "rect": [ 100.0, 100.0, 304.0, 223.0 ],
                         "openinpresentation": 1,
                         "toolbarvisible": 0,
                         "enablehscroll": 0,

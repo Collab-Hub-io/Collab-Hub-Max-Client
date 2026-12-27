@@ -317,6 +317,7 @@ Users can initialize some settings at the time of connection by changing entries
   - After a lost connection, only the latest value of each control is sent, not every value in between.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.
+  - The server window opens at the size of its contents.
   - The `thisClient` message no longer stops the client script.
 
 - #0.3.6
