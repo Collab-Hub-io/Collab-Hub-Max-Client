@@ -37,6 +37,43 @@ if (!/^https?:\/\//i.test(server)) {
   server = "http://" + server;
 }
 
+// The lists that Max can show: who is here, and which rooms, controls and events
+// there are. The hub is asked only for these, and people can turn off the ones
+// they don't use.
+const LISTS = [
+  "allUsers",
+  "otherUsers",
+  "allRoomDetails",
+  "availableRooms",
+  "myRooms",
+  "availableControls",
+  "observedControls",
+  "myControls",
+  "availableEvents",
+  "observedEvents",
+  "myEvents",
+];
+
+// Reads the lists in config.json: "all", "none", or some of the names above.
+const readLists = (value) => {
+  const names = (Array.isArray(value) ? value : [value])
+    .filter((name) => typeof name === "string")
+    .flatMap((name) => name.split(/[\s,]+/))
+    .filter(Boolean);
+  const unknown = names.filter(
+    (name) => !LISTS.includes(name) && name !== "all" && name !== "none",
+  );
+  if (unknown.length > 0) {
+    console.log(`Unknown lists in config.json: ${unknown.join(", ")}`);
+  }
+  const known = LISTS.filter((name) => names.includes(name));
+  if (names.includes("all")) return new Set(LISTS);
+  if (known.length === 0 && !names.includes("none")) return new Set(LISTS);
+  return new Set(known);
+};
+
+const chosenLists = readLists(rawConfig.lists);
+
 const username =
   typeof rawConfig.username === "string" ? rawConfig.username.trim() : "";
 const password =
@@ -255,7 +292,7 @@ const refusalReason = (err) => {
 const applySocketAuth = (socket) => {
   socket.io.opts.query = { username: socketUsername };
   // Asks the hub whether it takes several controls in one message.
-  socket.auth = { controlsTogether: true };
+  socket.auth = { controlsTogether: true, lists: [...chosenLists] };
   if (authState.accessToken) socket.auth.token = authState.accessToken;
 };
 
@@ -474,6 +511,38 @@ const sendNow = (name, outgoing) => {
   socket.emit(name, outgoing);
 };
 
+// What each list does in Max, and what arrived for a list that is off. The
+// hub may keep sending those, as older ones do.
+const listHandlers = {};
+const hiddenLists = {};
+
+const emptyList = (name) => {
+  if (/Users$/.test(name)) return { users: [] };
+  if (/Room/.test(name)) return { rooms: {} };
+  return /Controls$/.test(name) ? { controls: [] } : { events: [] };
+};
+
+const onList = (name, show) => {
+  listHandlers[name] = show;
+  socket.on(name, (data) => {
+    if (chosenLists.has(name)) show(data);
+    else hiddenLists[name] = data;
+  });
+};
+
+const turnList = (name, on) => {
+  if (chosenLists.has(name) === on) return;
+  if (on) {
+    chosenLists.add(name);
+    if (hiddenLists[name]) listHandlers[name](hiddenLists[name]);
+  } else {
+    chosenLists.delete(name);
+    // An old list would look as if it were still up to date.
+    listHandlers[name](emptyList(name));
+  }
+  delete hiddenLists[name];
+};
+
 let wasConnected = false;
 let reconnecting = false;
 
@@ -559,6 +628,37 @@ const maxHandlers = {
     roomDetail = bool;
     socket.emit("getAvailableRooms");
     socket.emit("getMyRooms");
+  },
+
+  // Turns lists on or off: lists availableControls 0 myControls 1, or
+  // lists all 0. Without a name, only says which ones are on.
+  lists: (...args) => {
+    const changes = [];
+    for (let i = 0; i < args.length; i += 2) {
+      const name = args[i];
+      const on = Number(args[i + 1]);
+      if (name !== "all" && !LISTS.includes(name)) {
+        maxErrorHandler(
+          `No list is called ${name}. Use all or: ${LISTS.join(", ")}.`,
+        );
+        return;
+      }
+      if (on !== 0 && on !== 1) {
+        maxErrorHandler(`Use 0 or 1 after ${name}.`);
+        return;
+      }
+      changes.push([name, on === 1]);
+    }
+    for (const [name, on] of changes) {
+      (name === "all" ? LISTS : [name]).forEach((list) => turnList(list, on));
+    }
+    if (changes.length > 0) {
+      // For the next connection, and for this one if the hub can change it.
+      const lists = [...chosenLists];
+      if (socket.auth) socket.auth.lists = lists;
+      if (socket.connected) socket.emit("setLists", { lists });
+    }
+    max.outlet("lists", ...(chosenLists.size > 0 ? chosenLists : ["none"]));
   },
 
   // Event & control broadcast
@@ -746,7 +846,7 @@ socket.on("myUsername", (data) => {
   max.outlet("myUsername", _username);
 });
 
-socket.on("allUsers", (data) => {
+onList("allUsers", (data) => {
   let allUsers = data.users;
   let allUsersView = { Users: allUsers };
   let allUsersUmenu = { items: allUsers };
@@ -754,7 +854,7 @@ socket.on("allUsers", (data) => {
   max.outlet("allUsersUmenu", allUsersUmenu);
 });
 
-socket.on("otherUsers", (data) => {
+onList("otherUsers", (data) => {
   let otherUsers = data.users;
   let otherUsersView = { Users: otherUsers };
   let otherUsersUmenu = { items: otherUsers };
@@ -762,7 +862,7 @@ socket.on("otherUsers", (data) => {
   max.outlet("otherUsersUmenu", otherUsersUmenu);
 });
 
-socket.on("allRoomDetails", (data) => {
+onList("allRoomDetails", (data) => {
   max.outlet("allRoomDetails", data);
   let roomsDetails = data.rooms;
   let rooms = Object.keys(roomsDetails);
@@ -775,7 +875,7 @@ socket.on("allRoomDetails", (data) => {
   max.outlet("allRoomsUmenu", allRoomsUmenu);
 });
 
-socket.on("availableControls", (data) => {
+onList("availableControls", (data) => {
   let details = data.controls;
   let headers = details.map((h) => h.header);
   let availableControlsView;
@@ -787,7 +887,7 @@ socket.on("availableControls", (data) => {
   max.outlet("availableControlsUmenu", availableControlsUmenu);
 });
 
-socket.on("observedControls", (data) => {
+onList("observedControls", (data) => {
   let details = data.controls;
   let headers = details.map((h) => h.header);
   let observedControlsView;
@@ -799,7 +899,7 @@ socket.on("observedControls", (data) => {
   max.outlet("observedControlsUmenu", observedControlsUmenu);
 });
 
-socket.on("myControls", (data) => {
+onList("myControls", (data) => {
   let details = data.controls;
   let headers = details.map((h) => h.header);
   let myControlsView;
@@ -811,7 +911,7 @@ socket.on("myControls", (data) => {
   max.outlet("myControlsUmenu", myControlsUmenu);
 });
 
-socket.on("availableEvents", (data) => {
+onList("availableEvents", (data) => {
   let details = data.events;
   let headers = details.map((h) => h.header);
   let availableEventsView;
@@ -823,7 +923,7 @@ socket.on("availableEvents", (data) => {
   max.outlet("availableEventsUmenu", availableEventsUmenu);
 });
 
-socket.on("observedEvents", (data) => {
+onList("observedEvents", (data) => {
   let details = data.events;
   let headers = details.map((h) => h.header);
   let observedEventsView;
@@ -835,7 +935,7 @@ socket.on("observedEvents", (data) => {
   max.outlet("observedEventsUmenu", observedEventsUmenu);
 });
 
-socket.on("myEvents", (data) => {
+onList("myEvents", (data) => {
   let details = data.events;
   let headers = details.map((h) => h.header);
   let myEventsView;
@@ -847,7 +947,7 @@ socket.on("myEvents", (data) => {
   max.outlet("myEventsUmenu", myEventsUmenu);
 });
 
-socket.on("availableRooms", (data) => {
+onList("availableRooms", (data) => {
   let roomList = Object.keys(data.rooms);
   let availableRoomsView;
   if (roomDetail) {
@@ -858,7 +958,7 @@ socket.on("availableRooms", (data) => {
   max.outlet("availableRoomsUmenu", availableRoomsUmenu);
 });
 
-socket.on("myRooms", (data) => {
+onList("myRooms", (data) => {
   let roomList = Object.keys(data.rooms);
   let myRoomsView;
   if (roomDetail) {

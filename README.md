@@ -232,6 +232,14 @@ Toggle detailed view on/off for room displays:
 
     roomDetail '0/1'
 
+Turn lists off or on, such as the published controls you could observe. Lists that are off leave more room for your controls and events in large sessions, and their displays and menus are empty:
+
+    lists availableControls 0
+    lists availableControls 1 myControls 1
+    lists all 0
+
+The names are `allUsers`, `otherUsers`, `allRoomDetails`, `availableRooms`, `myRooms`, `availableControls`, `observedControls`, `myControls`, `availableEvents`, `observedEvents` and `myEvents`. `lists` by itself outputs the ones that are on. All are on by default. These messages last until you disconnect. To keep a choice, set `lists` in `config.json`. Controls, events and chat arrive whatever you choose.
+
 Send chat messages (use 'all' for target to send to everyone):
 
     chat 'target' 'message'
@@ -304,6 +312,7 @@ Users can initialize some settings at the time of connection by changing entries
 - **namespace:** The default Collab-Hub collective namespace is "hub". You can also change this with the **Space** button on the CH-Client module. Contact us if you think you or your group may have a need for your own namespace.
 - **username:** By default, a random username is assigned in the format 'User000' if this entry is empty. You can have your username set to something else at the time of connection by entering it here (assuming that the username is not already in use by someone else). Usernames can always be changed after connection from within Max.
 - **server:** This is should only be changed for personal debugging purposes. At the moment, there are no other Collab-Hub servers (out in the wild).
+- **lists:** Optional. The lists you want, such as `"allUsers myRooms"`, or `"none"`. Without it you get all of them. See the `lists` message under Other Commands for the names.
 
 ---
 
@@ -318,6 +327,7 @@ Users can initialize some settings at the time of connection by changing entries
   - Controls that move at the same time travel in one message, when the hub supports it.
   - After a lost connection, only the latest value of each control is sent, not every value in between.
   - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
+  - CH-Client asks the hub only for the lists it uses. You can turn off more of them with the `lists` message or in `config.json`.
   - The Connect button says "Reconnecting" while CH-Client looks for its server again after a lost connection.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.
