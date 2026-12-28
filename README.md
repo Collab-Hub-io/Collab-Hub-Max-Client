@@ -79,7 +79,7 @@ The **CH-Client** module is the bare minimum needed to connect to Collab-Hub. It
 - **Enabled/Disabled:** Click to enable or disable the module.
 - **Change Username:** Click to change username from the automatically generated username (e.g. User000) to something else.
 - **Space:** Shows the space (namespace) this client joins. Click it to type another one, such as `hub`, `osu` or `s/fancy-koala-1324`, or paste the space's web address. If the client is connected, it reconnects in the new space. The choice is saved in `config.json`.
-- **Connect:** Toggle the Connect button to connect/disconnect from the Collab-Hub server.
+- **Connect:** Toggle the Connect button to connect/disconnect from the Collab-Hub server. It says **Reconnecting** while the client looks for the server again after a lost connection. Press it then to stop trying.
 - **Connect Status:** The LED next to the **Connect** button will light up to confirm a successful connection.
 - **Flags:** Toggling the **Flags** button on/off determines whether or not incoming controls and events are prepended with a username flag (e.g. for routing purposes).
 - **Simple Chat:** As the name implies, this is a text box for sending chat messages to all other users.
@@ -318,6 +318,7 @@ Users can initialize some settings at the time of connection by changing entries
   - Controls that move at the same time travel in one message, when the hub supports it.
   - After a lost connection, only the latest value of each control is sent, not every value in between.
   - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
+  - The Connect button says "Reconnecting" while CH-Client looks for its server again after a lost connection.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.
   - The server window opens at the size of its contents.

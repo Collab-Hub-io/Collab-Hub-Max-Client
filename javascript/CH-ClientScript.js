@@ -319,6 +319,7 @@ const socket = (() => {
         if (reason) {
           console.log(`Could not join ${namespace} on ${server}: ${reason}`);
           max.outlet("spaceError", reason);
+          showReconnecting(false);
         }
         return;
       }
@@ -348,6 +349,7 @@ const socket = (() => {
           authErr && authErr.message ? authErr.message : String(authErr);
         emitAuthStatus("auth_recovery_failed", message);
         max.outlet("error", "auth_recovery_failed: " + message);
+        showReconnecting(false);
       } finally {
         authRecoveryInFlight = false;
       }
@@ -473,6 +475,16 @@ const sendNow = (name, outgoing) => {
 };
 
 let wasConnected = false;
+let reconnecting = false;
+
+// The Connect button says "Reconnecting" while the client looks for its hub
+// again after a dropout.
+const showReconnecting = (bool) => {
+  if (reconnecting === bool) return;
+  reconnecting = bool;
+  max.outlet("reconnecting", bool ? 1 : 0);
+};
+
 const announcedEvents = new Set();
 
 // An event means "now", so one that happens during a dropout is not sent late.
@@ -700,6 +712,7 @@ max.addHandlers(maxHandlers);
 // Handling connect/disconnect
 socket.on("connect", () => {
   wasConnected = true;
+  reconnecting = false;
   max.outlet("connected", 1);
   // After what socket.io itself kept, such as rooms to join.
   setImmediate(sendWaitingControls);
@@ -710,6 +723,7 @@ socket.on("disconnect", (reason) => {
   console.log("Socket disconnected:", reason);
   controlsTogether = 0;
   max.outlet("connected", 0);
+  if (socket.active) showReconnecting(true);
 });
 
 // The hub answers that it takes up to this many controls in one message.

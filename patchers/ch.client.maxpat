@@ -2145,11 +2145,11 @@
                                 "box": {
                                     "id": "obj-178",
                                     "maxclass": "newobj",
-                                    "numinlets": 3,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "", "", "" ],
-                                    "patching_rect": [ 50.0, 100.0, 147.0, 22.0 ],
-                                    "text": "route Connect Disconnect"
+                                    "numinlets": 4,
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "", "" ],
+                                    "patching_rect": [ 50.0, 100.0, 212.0, 22.0 ],
+                                    "text": "route Connect Disconnect Reconnecting"
                                 }
                             },
                             {
@@ -2181,6 +2181,12 @@
                                 "patchline": {
                                     "destination": [ "obj-180", 0 ],
                                     "source": [ "obj-178", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-181", 0 ],
+                                    "source": [ "obj-178", 2 ]
                                 }
                             },
                             {
@@ -2347,6 +2353,50 @@
                     "texton": "Disconnect",
                     "textoncolor": [ 1.0, 1.0, 1.0, 1.0 ],
                     "textovercolor": [ 0.552941176470588, 0.929411764705882, 0.352941176470588, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-319",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ -90.0, 383.0, 107.0, 22.0 ],
+                    "text": "route reconnecting"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-320",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [ "bang", "bang", "" ],
+                    "patching_rect": [ -90.0, 430.0, 61.0, 22.0 ],
+                    "text": "sel 1 0"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-321",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ -90.0, 500.0, 104.0, 22.0 ],
+                    "text": "text Reconnecting"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-322",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 30.0, 500.0, 77.0, 22.0 ],
+                    "text": "text Connect"
                 }
             },
             {
@@ -4785,6 +4835,42 @@
             }
         ],
         "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-319", 0 ],
+                    "source": [ "obj-153", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-320", 0 ],
+                    "source": [ "obj-319", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-321", 0 ],
+                    "source": [ "obj-320", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-322", 0 ],
+                    "source": [ "obj-320", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-160", 0 ],
+                    "source": [ "obj-321", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-160", 0 ],
+                    "source": [ "obj-322", 0 ]
+                }
+            },
             {
                 "patchline": {
                     "destination": [ "obj-104", 0 ],
