@@ -531,7 +531,7 @@ const onList = (name, show) => {
 };
 
 const turnList = (name, on) => {
-  if (chosenLists.has(name) === on) return;
+  if (chosenLists.has(name) === on) return false;
   if (on) {
     chosenLists.add(name);
     if (hiddenLists[name]) listHandlers[name](hiddenLists[name]);
@@ -541,7 +541,20 @@ const turnList = (name, on) => {
     listHandlers[name](emptyList(name));
   }
   delete hiddenLists[name];
+  return true;
 };
+
+// For the Available buttons on the modules. CH-Client keeps each listChoice and
+// sends it back when this script starts again; a listState is only shown.
+const showListStates = () => {
+  LISTS.forEach((name) =>
+    max.outlet("listState", name, chosenLists.has(name) ? 1 : 0),
+  );
+};
+
+// Whether the choice changed while the client was connecting, when the hub may
+// already have been told the earlier one.
+let listsUnsent = false;
 
 let wasConnected = false;
 let reconnecting = false;
@@ -649,17 +662,24 @@ const maxHandlers = {
       }
       changes.push([name, on === 1]);
     }
+    let changed = false;
     for (const [name, on] of changes) {
-      (name === "all" ? LISTS : [name]).forEach((list) => turnList(list, on));
+      for (const list of name === "all" ? LISTS : [name]) {
+        if (turnList(list, on)) changed = true;
+        max.outlet("listChoice", list, on ? 1 : 0);
+      }
     }
-    if (changes.length > 0) {
+    if (changed) {
       // For the next connection, and for this one if the hub can change it.
       const lists = [...chosenLists];
       if (socket.auth) socket.auth.lists = lists;
       if (socket.connected) socket.emit("setLists", { lists });
+      else listsUnsent = socket.active;
     }
     max.outlet("lists", ...(chosenLists.size > 0 ? chosenLists : ["none"]));
   },
+  // A module that opens asks for this, so that its button is right.
+  listStates: showListStates,
 
   // Event & control broadcast
 
@@ -811,6 +831,8 @@ max.addHandlers(maxHandlers);
 
 // Handling connect/disconnect
 socket.on("connect", () => {
+  if (listsUnsent) socket.emit("setLists", { lists: [...chosenLists] });
+  listsUnsent = false;
   wasConnected = true;
   reconnecting = false;
   max.outlet("connected", 1);
@@ -1001,4 +1023,7 @@ socket.on("chat", (incoming) => {
 });
 
 max.outlet("currentSpace", namespace);
+showListStates();
+// CH-Client answers with the choices made since it was opened.
+max.outlet("scriptReady");
 bootstrapSocketConnection(socket);

@@ -39,6 +39,150 @@
 		"subpatcher_template" : "",
 		"assistshowspatchername" : 0,
 		"boxes" : [ 			{
+				"box" : {
+					"bgcolor" : [ 0.3, 0.4, 0.3, 1.0 ],
+					"bgoncolor" : [ 0.0, 0.6, 0.2, 1.0 ],
+					"fontname" : "Arial",
+					"hint" : "Turn the list of available events on or off",
+					"id" : "obj-200",
+					"maxclass" : "textbutton",
+					"mode" : 1,
+					"numinlets" : 1,
+					"numoutlets" : 3,
+					"outlettype" : [ "", "", "int" ],
+					"parameter_enable" : 0,
+					"patching_rect" : [ 60.0, 900.0, 80.0, 22.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 130.0, 3.0, 62.0, 19.0 ],
+					"style" : "velvet",
+					"text" : "Available",
+					"textcolor" : [ 0.6, 0.8, 0.6, 1.0 ],
+					"texton" : "Available",
+					"textoncolor" : [ 1.0, 1.0, 1.0, 1.0 ],
+					"usebgoncolor" : 1
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-201",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 1,
+					"outlettype" : [ "bang" ],
+					"patching_rect" : [ 260.0, 700.0, 66, 22.0 ],
+					"text" : "loadbang"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-202",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 2,
+					"outlettype" : [ "bang", "int" ],
+					"patching_rect" : [ 260.0, 735.0, 45, 22.0 ],
+					"text" : "t b 1"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-203",
+					"maxclass" : "message",
+					"numinlets" : 2,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 260.0, 940.0, 31, 22.0 ],
+					"text" : "ask"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-204",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 60.0, 700.0, 115, 22.0 ],
+					"text" : "r CH-listStates"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-205",
+					"maxclass" : "newobj",
+					"numinlets" : 2,
+					"numoutlets" : 2,
+					"outlettype" : [ "", "" ],
+					"patching_rect" : [ 60.0, 735.0, 157, 22.0 ],
+					"text" : "route availableEvents"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-206",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 2,
+					"outlettype" : [ "int", "int" ],
+					"patching_rect" : [ 60.0, 770.0, 45, 22.0 ],
+					"text" : "t i i"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-207",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 160.0, 820.0, 87, 22.0 ],
+					"text" : "prepend set"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-208",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 3,
+					"outlettype" : [ "", "int", "int" ],
+					"patching_rect" : [ 60.0, 940.0, 66, 22.0 ],
+					"text" : "change 1"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-209",
+					"maxclass" : "message",
+					"numinlets" : 2,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 60.0, 975.0, 136, 22.0 ],
+					"text" : "availableEvents $1"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-210",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 60.0, 1010.0, 80, 22.0 ],
+					"text" : "s CH-lists"
+				}
+			},
+			{
+				"box" : {
+					"id" : "obj-211",
+					"maxclass" : "comment",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 380.0, 700.0, 330.0, 47.0 ],
+					"linecount" : 3,
+					"text" : "Turns the list of available events on or off. CH-Client keeps the choice. Only a click passes the change object; a new state from CH-Client doesn't go back."
+				}
+			},
+			{
 				"box" : 				{
 					"id" : "obj-18",
 					"maxclass" : "message",
@@ -795,6 +939,78 @@
 			}
  ],
 		"lines" : [ 			{
+				"patchline" : {
+					"destination" : [ "obj-202", 0 ],
+					"source" : [ "obj-201", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-200", 0 ],
+					"source" : [ "obj-202", 1 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-203", 0 ],
+					"source" : [ "obj-202", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-210", 0 ],
+					"source" : [ "obj-203", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-205", 0 ],
+					"source" : [ "obj-204", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-206", 0 ],
+					"source" : [ "obj-205", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-207", 0 ],
+					"source" : [ "obj-206", 1 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-208", 0 ],
+					"source" : [ "obj-207", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-200", 0 ],
+					"source" : [ "obj-206", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-208", 0 ],
+					"source" : [ "obj-200", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-209", 0 ],
+					"source" : [ "obj-208", 0 ]
+				}
+			},
+			{
+				"patchline" : {
+					"destination" : [ "obj-210", 0 ],
+					"source" : [ "obj-209", 0 ]
+				}
+			},
+			{
 				"patchline" : 				{
 					"destination" : [ "obj-18", 1 ],
 					"order" : 0,

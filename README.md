@@ -105,6 +105,7 @@ The **CH-Chat** module provides extended chat functionality. Incoming chat messa
 
 The **CH-Rooms** module provides the ability to create, join, and leave rooms on the server. Rooms are a way to create groups of users that can receive controls, events, or chat messages directed only to them.
 
+- **Available:** A button that turns the AvailableRooms list on or off, along with the Join menu.
 - **AvailableRooms:** A display that lists all rooms available to join (rooms you are not already in).
 - **Create Room:** Click to create a new room (you will be prompted to provide a room name).
 - **Details:** A toggle that switches between a minimal view (room names only) and detailed view (room names with all room members listed) in the AvailableRooms and MyRooms displays.
@@ -120,6 +121,7 @@ The **CH-Rooms** module provides the ability to create, join, and leave rooms on
 
 The **CH-Controls** module provides a way to see and manage your control headers and choose controls to observe. This module is only really useful when sending/receiving controls using the **publish** mode.
 
+- **Available:** A button that turns the AvailableControls list on or off, along with the headers in the Observe menu. Controls you already observe keep arriving.
 - **AvailableControls:** A display that lists all of the available published controls (ones that you are not already observing).
 - **Clear:** Choose one of your published control headers from the dropdown menu to clear it from the server.
 - **Details:** A toggle that switches between a minimal view (control headers only) and detailed view (control headers with all available info listed, including sender, observers, and format of values) in the AvailableControls, ObservedControls, and MyControls displays.
@@ -136,6 +138,7 @@ The **CH-Controls** module provides a way to see and manage your control headers
 
 The **CH-Events** module provides a way to see and manage your event headers and choose events to observe. This module is only really useful when sending/receiving events using the **publish** mode.
 
+- **Available:** A button that turns the AvailableEvents list on or off, along with the headers in the Observe menu. Events you already observe keep arriving.
 - **AvailableEvents:** A display that lists all of the available published events (ones that you are not already observing).
 - **Clear:** Choose one of your published event headers from the dropdown menu to clear it from the server.
 - **Details:** A toggle that switches between a minimal view (event headers only) and detailed view (event headers with all available info listed, including sender and observers) in the AvailableEvents, ObservedEvents, and MyEvents displays.
@@ -238,7 +241,7 @@ Turn lists off or on, such as the published controls you could observe. Lists th
     lists availableControls 1 myControls 1
     lists all 0
 
-The names are `allUsers`, `otherUsers`, `allRoomDetails`, `availableRooms`, `myRooms`, `availableControls`, `observedControls`, `myControls`, `availableEvents`, `observedEvents` and `myEvents`. `lists` by itself outputs the ones that are on. All are on by default. These messages last until you disconnect. To keep a choice, set `lists` in `config.json`. Controls, events and chat arrive whatever you choose.
+The names are `allUsers`, `otherUsers`, `allRoomDetails`, `availableRooms`, `myRooms`, `availableControls`, `observedControls`, `myControls`, `availableEvents`, `observedEvents` and `myEvents`. `lists` by itself outputs the ones that are on. All are on by default. A choice lasts until you close CH-Client. The **Available** buttons on CH-Rooms, CH-Controls and CH-Events change the same settings, also before you connect; the latest change wins. To keep a choice for good, set `lists` in `config.json`. Controls, events and chat arrive whatever you choose.
 
 Send chat messages (use 'all' for target to send to everyone):
 
@@ -328,6 +331,7 @@ Users can initialize some settings at the time of connection by changing entries
   - After a lost connection, only the latest value of each control is sent, not every value in between.
   - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
   - CH-Client asks the hub only for the lists it uses. You can turn off more of them with the `lists` message or in `config.json`.
+  - CH-Rooms, CH-Controls and CH-Events have an **Available** button that turns their list of available rooms, controls or events on or off.
   - The Connect button says "Reconnecting" while CH-Client looks for its server again after a lost connection.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.
