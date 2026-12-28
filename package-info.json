@@ -40,21 +40,21 @@
   "filelist": {
     "externals": [],
     "patchers": [
-      "cc.client.maxpat",
-      "cc.clienttesting.maxpat",
-      "cc.controls.maxpat",
-      "cc.events.maxpat",
-      "cc.rooms.maxpat",
-      "cc.chat.maxpat",
-      "cc.timer.maxpat"
+      "ch.client.maxpat",
+      "ch.client-testing.maxpat",
+      "ch.controls.maxpat",
+      "ch.events.maxpat",
+      "ch.rooms.maxpat",
+      "ch.chat.maxpat",
+      "ch.timer.maxpat"
     ],
     "help": [
-      "CH-Client.maxhelp",
-      "CH-ClientTesting.maxhelp",
-      "CH-Controls.maxhelp",
-      "CH-Events.maxhelp",
-      "CH-Rooms.maxhelp",
-      "CH-Chat.maxhelp"
+      "ch.client.maxhelp",
+      "ch.client-testing.maxhelp",
+      "ch.controls.maxhelp",
+      "ch.events.maxhelp",
+      "ch.rooms.maxhelp",
+      "ch.chat.maxhelp"
     ],
     "media": [
       "img/CH-Title.png",
