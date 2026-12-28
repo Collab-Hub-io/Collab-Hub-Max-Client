@@ -124,7 +124,7 @@
 									"presentation" : 1,
 									"presentation_linecount" : 3,
 									"presentation_rect" : [ 10.0, 189.5, 606.0, 47.0 ],
-									"text" : "Users can create and join any number of rooms. Once a room is created, any one can join or leave. \n\nData and Messages can be directed at Usersnames, Roomnames, or keyword 'all'."
+									"text" : "Users can create and join any number of rooms. Once a room is created, any one can join or leave. \n\nData and Messages can be directed at Usernames, Roomnames, or keyword 'all'."
 								}
 
 							}
@@ -861,7 +861,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 84.5, 342.0, 368.0, 33.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. https://server.collab-hub.io"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}
@@ -1276,7 +1276,7 @@
 									"numoutlets" : 3,
 									"outlettype" : [ "", "", "int" ],
 									"parameter_enable" : 0,
-									"patching_rect" : [ 129.5, 535.5, 20.0, 20.0 ],
+									"patching_rect" : [ 90.0, 600.0, 20.0, 20.0 ],
 									"rounded" : 60.0,
 									"text" : "2",
 									"textcolor" : [ 0.34902, 0.34902, 0.34902, 1.0 ]
@@ -1396,7 +1396,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 111.0, 425.0, 33.0 ],
-									"text" : "When an Control is published and is available, you can observe that Control. You observe control in Max with the CH-Control."
+									"text" : "Create, join and leave rooms with CH-Rooms. 'Available' turns the list of rooms you could join on or off."
 								}
 
 							}
@@ -1526,7 +1526,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 79.999982476234436, 154.0, 20.0 ],
-									"text" : "Observe Controls"
+									"text" : "Create Rooms"
 								}
 
 							}
@@ -1566,7 +1566,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 83.5, 373.0, 368.0, 33.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. https://server.collab-hub.io"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}

@@ -6,7 +6,7 @@
   <setdocpatch name="CH-Push-Publish-Rooms" patch="CH-Push-Publish-Rooms.maxpat"/>
 
 
-  <previous name="04-Rooms">Receiving Data</previous>
+  <previous name="04-Rooms">Rooms</previous>
 
   <parent name="00-ch-index">Collab-Hub Tutorials</parent>
   <indexinfo category="Basics" title="Hello">Push and Publish Modes</indexinfo>
@@ -55,7 +55,7 @@ Observe controls and see your list of published controls in the <o>CH-Controls</
 
   <illustration>
     <img src="images/05-CH-Events module.png" width="70%"/>
-Observe controls and see your list of published controls in the <o>CH-Controls</o> module.</illustration>
+Observe events and see your list of published events in the <o>CH-Events</o> module.</illustration>
 
   <techdetail>
     <h2>Details Option in the Modules</h2>
@@ -64,14 +64,18 @@ Observe controls and see your list of published controls in the <o>CH-Controls</
 
   <illustration>
     <img src="images/05-CH-Controls details.png" width="70%"/>
-See the users in each room.</illustration>
+See the sender, the values and the observers of each control.</illustration>
 
   <illustration>
     <img src="images/05-CH-Events details.png" width="70%"/>
-See the users in each room.</illustration>
+See the sender and the observers of each event.</illustration>
+
+<h2>Turning off the list of available data</h2>
+<p>The <m>Available</m> button on each module turns its first list on or off, along with the headers in the <m>Observe</m> menu. It is on when you open the module. In a large session with many published controls and events, turning it off leaves more room for the data itself. Controls and events that you already observe keep arriving.</p>
+<techdetail><p>The <o>CH-Client</o> module keeps the choice until you close it, and modules of the same kind share it. You can also send the message <m>lists availableControls 0</m> to the <o>CH-Client</o> module while it is connected. See the <o>CH-Client</o> reference for the other lists.</p></techdetail>
 
 <techdetail><h2>Complexity with Publish and Room Routing</h2>
-<p>When using Publish mode in combination with a specific target, for example, <b>publish room123 controlSlider [value]'</b>, only the users in 'room123' will see the message available to observe. This is more complicated than using <b>push</b> mode with target 'all', but allows for more complex routing and constrained/scoped access to data if you so choose.</p></techdetail>
+<p>When using Publish mode in combination with a specific target, for example, <b>publish room123 controlSlider [value]</b>, only the users in 'room123' will see the message available to observe. This is more complicated than using <b>push</b> mode with target 'all', but allows for more complex routing and constrained/scoped access to data if you so choose.</p></techdetail>
 
 
 <h2>Try Observing Data</h2>

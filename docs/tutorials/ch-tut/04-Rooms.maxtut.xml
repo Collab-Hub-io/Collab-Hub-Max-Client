@@ -44,6 +44,11 @@ Create, Join, and Leave rooms with the <o>CH-Rooms</o> module.</illustration>
     <img src="images/04-Rooms_Details.png" width="70%"/>
 See the users in each room.</illustration>
 
+  <techdetail>
+    <h2>The Available button</h2>
+    <p>The <m>Available</m> button turns the list of rooms you could join on or off, along with the <m>Join</m> menu. It is on when you open the module. Turning it off leaves more room for your controls and events when there are many people and rooms. The rooms you are already in are not affected.</p>
+  </techdetail>
+
   <h2>Sending data to Rooms</h2>
   <p>Previously, we set the 'target' component of our messages to 'all'. If you are using rooms with collaborators, you can send messages by naming the room as the second item in the message list: <br/>
   <code>[mode] [roomname] [header] [values]</code>

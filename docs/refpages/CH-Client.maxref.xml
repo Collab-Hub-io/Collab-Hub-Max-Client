@@ -8,8 +8,9 @@
 	</digest>
 	
 	<description>
-	When using Collab-Hub, only one instance of the CH-Client module is needed. If you have more than one instance of the CH-Client module, disable all but one of them.
+	When using Collab-Hub, only one instance of the CH-Client module is needed. You can have more, but only one of them can be connected at a time.
 	The Space button shows the space this client joins. Only people in the same space can see and send data to each other. Click the button to type the name of another space, such as hub or s/fancy-koala-1324. Spaces used to be called namespaces.
+	The Connect button says Reconnecting while the client looks for the server again after a lost connection. Click it then to stop trying.
 	<illustration><img src="images/CH-Client-Module.png" /></illustration>
 	</description>
 	
@@ -35,68 +36,179 @@
 		</outlet>
 	</outletlist>
 	
-	<!--ARGUMENTS-->
-	<objarglist>
-		<objarg name="enabled" optional="0" type="int (0/1)">
-			<digest>Enable or disable the Client Module</digest>
-		</objarg>
-	</objarglist>
-	
 	<!--MESSAGES-->
 	<methodlist>
-		<method name="enable">
+		<method name="connect">
 			<arglist>
+				<arg name="0/1" optional="0" type="int (0/1)" />
+			</arglist>
+			<digest>
+				Connect to or disconnect from the Collab-Hub Server
+			</digest>
+			<description>
+				Connects (1) to the server and the space shown on the module, or disconnects (0). Send this message to the inlet of the module. The other messages work once the module is connected.
+			</description>
+		</method>
+		<method name="push">
+			<arglist>
+				<arg name="target" optional="0" type="symbol (all, username, roomname)" />
+				<arg name="header" optional="0" type="symbol" />
+				<arg name="values" optional="1" type="list" />
+			</arglist>
+			<digest>
+				Send a control or an event
+			</digest>
+			<description>
+				Sends data straight to the target. With values it is a control, and without values it is an event. For example: <m>push all slider1 64</m>. A control sends about one value every 30 milliseconds, always its latest one, and up to 12 values at once, so chords arrive complete. An event sent while the connection is lost is not sent later.
+			</description>
+		</method>
+		<method name="publish">
+			<arglist>
+				<arg name="target" optional="0" type="symbol (all, username, roomname)" />
+				<arg name="header" optional="0" type="symbol" />
+				<arg name="values" optional="1" type="list" />
+			</arglist>
+			<digest>
+				Offer a control or an event to observe
+			</digest>
+			<description>
+				Offers data that people in the target can choose to observe, with CH-Controls or CH-Events. With values it is a control, and without values it is an event.
+			</description>
+		</method>
+		<method name="chat">
+			<arglist>
+				<arg name="target" optional="0" type="symbol (all, username, roomname)" />
+				<arg name="message" optional="0" type="list" />
+			</arglist>
+			<digest>
+				Send a chat message
+			</digest>
+			<description>
+				Sends a chat message to everyone in the space, a user or a room.
+			</description>
+		</method>
+		<method name="addUsername">
+			<arglist>
+				<arg name="username" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Change your username
+			</digest>
+			<description>
+				Changes your username. Spaces and special characters become underscores.
+			</description>
+		</method>
+		<method name="sender">
+			<arglist>
+				<arg name="0/1" optional="0" type="int (0/1)" />
+			</arglist>
+			<digest>
+				Add the sender to incoming data
+			</digest>
+			<description>
+				Puts the username of the sender in front of incoming controls and events (1), or leaves it out (0). This is the same as the Flags button.
+			</description>
+		</method>
+		<method name="lists">
+			<arglist>
+				<arg name="list" optional="1" type="symbol" />
 				<arg name="0/1" optional="1" type="int (0/1)" />
 			</arglist>
 			<digest>
-				Enable or disable the Client Module
+				Choose which lists the client gets
 			</digest>
 			<description>
-				Enables (1) or disables (0) the Client Module. When disabled, the Client Module will not connect to the Collab-Hub Server and will not send or receive any data.
+				Turns lists on (1) or off (0), for example <m>lists availableControls 0</m> or <m>lists all 0</m>. The lists are allUsers, otherUsers, allRoomDetails, availableRooms, myRooms, availableControls, observedControls, myControls, availableEvents, observedEvents and myEvents. All are on by default. Without arguments, it outputs the ones that are on. Controls, events and chat arrive whatever you choose. The choice lasts until you close the module. To keep it, set lists in config.json.
 			</description>
 		</method>
-		<method name="connect">
-			<arglist />
-			<digest>
-				Connect to the Collab-Hub Server
-			</digest>
-			<description>
-				Establishes a connection to the Collab-Hub Server using the specified server address and port.
-			</description>
-		</method>
-<!-- 		
-		<method name="push">
+		<method name="joinRoom">
 			<arglist>
-				<arg name="destination" optional="0" type="symbol (all, username, roomname)" />
+				<arg name="roomname" optional="0" type="symbol" />
 			</arglist>
 			<digest>
-				Function depends on inlet
+				Join a room
 			</digest>
 			<description>
-				Numbers can be used instead of signal objects to control pan position. If a <m>signal</m> is also connected to the inlet, <m>float</m> messages will be ignored. Any numbers sent to the left inlet will be ignored.
+				Joins a room, and creates it if it does not exist.
 			</description>
 		</method>
-		<method name="signal">
-			<arglist />
+		<method name="leaveRoom">
+			<arglist>
+				<arg name="roomname" optional="0" type="symbol" />
+			</arglist>
 			<digest>
-				Function depends on inlet
+				Leave a room
 			</digest>
 			<description>
-				In left inlet: Monoaural signal to be panned across the two outlets.
-				<br />
-				<br />
-				In right inlet: Specifies the pan position between 0. and 1, with hard left equivalent to 0 and hard right equivalent to 1. Values of 0.5 would represent the signal being equally balanced between the left and right output channels.
+				Leaves a room.
 			</description>
 		</method>
-		<method name="getinfo">
-			<arglist />
+		<method name="observeControl">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
 			<digest>
-				Post information about object to Max window
+				Observe a published control
 			</digest>
 			<description>
-				Retrieves basic information about the object author and when the object was last updated. Date can be used to identify different versions of the objects in circulation.
+				Starts receiving a published control.
 			</description>
-		</method> -->
+		</method>
+		<method name="unobserveControl">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Stop observing a published control
+			</digest>
+			<description>
+				Stops receiving a published control.
+			</description>
+		</method>
+		<method name="clearControl">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Remove a control you published
+			</digest>
+			<description>
+				Removes one of your published controls from the server.
+			</description>
+		</method>
+		<method name="observeEvent">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Observe a published event
+			</digest>
+			<description>
+				Starts receiving a published event.
+			</description>
+		</method>
+		<method name="unobserveEvent">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Stop observing a published event
+			</digest>
+			<description>
+				Stops receiving a published event.
+			</description>
+		</method>
+		<method name="clearEvent">
+			<arglist>
+				<arg name="header" optional="0" type="symbol" />
+			</arglist>
+			<digest>
+				Remove a event you published
+			</digest>
+			<description>
+				Removes one of your published events from the server.
+			</description>
+		</method>
 	</methodlist>
 	
 	<!--SEEALSO-->

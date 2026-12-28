@@ -67,8 +67,7 @@
 </ul>
 <techdetail>
   <p>
-  The <o>CH-Controls</o> and <o>CH-Events</o> modules have a <m>observe</m> button that will send a 'observe' message to the server. The server will then send the data to the user. See page <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 04: Push and Publish</link> for details on using the <o>CH-Controls</o> and <o>CH-Events</o> modules.</p>
-  <p>Please see [ link to Publish mode] for more details on the publish mode.</p>
+  The <o>CH-Controls</o> and <o>CH-Events</o> modules have an <m>Observe</m> menu that sends an 'observe' message to the server. The server will then send the data to the user. See page <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 05: Push and Publish</link> for details on using the <o>CH-Controls</o> and <o>CH-Events</o> modules.</p>
 </techdetail>
 
 <h2>Target</h2>
@@ -102,19 +101,27 @@
 
 <illustration><img src="images/02_Control_XY.png" width="50%" />A Control message two values</illustration>
 
+<h2>Sending a lot of data</h2>
+<p>You can move a control as fast as you like. Each control (each header) sends about one value every 30 milliseconds, and always its latest value, so a slider ends up in the right place. Moving several controls at once does not slow any of them down.</p>
+<p>A control can also send up to 12 values at the same moment, so a chord arrives complete:
+<code>push all note 60 100, push all note 64 100, push all note 67 100</code></p>
+<techdetail><p>In a long, dense stream of notes, some notes under one header can be skipped. Give each voice or pitch its own header, such as <b>note60</b> and <b>note64</b>.</p></techdetail>
+<p>Events are never held back. If the connection is lost, an event you send is not delivered late: the Max Console says that it was not sent. Controls wait, and send only their latest value once you are connected again.</p>
+<techdetail><p>The first time you <b>publish</b> an event only announces it to other users, so that one does wait for the connection.</p></techdetail>
+
 <h2>Useful Links</h2>
 <p>As you know now, the <o>CH-Client module</o> is the intermediary to the server. The CH-Client module will output messages from the server from its first outlet. The CH-Client module can also receive data messages sent to the server through its first inlet.</p>
 
 <illustration><img src="images/02_CH-Client_inlets_outlets.png" width="50%"/>The first inlet and outlet of the CH-Client module can receive and send messages to and from the Server.</illustration>
 
-<p>The <o>CH-Client</o> module also sends data messages from the server through the <o>send</o> object with the 'fromServer' argument. The CH-Client module can send data messages to the server with the <o>receive</o> object with the 'toServer' argument. See the <o>CH-Client</o> module for more details. </p>
+<p>The <o>CH-Client</o> module also sends data messages from the server through the <o>send</o> object with the 'fromCH-Server' argument. The CH-Client module can send data messages to the server with the <o>receive</o> object with the 'toCH-Server' argument. See the <o>CH-Client</o> module for more details. </p>
 
-<illustration><img src="images/02_to_and_from_Server.png" width="50%"/>The send and receive objects with 'fromServer' and 'toServer' can be useful in complex patches.</illustration>
+<illustration><img src="images/02_to_and_from_Server.png" width="50%"/>The send and receive objects with 'fromCH-Server' and 'toCH-Server' can be useful in complex patches.</illustration>
 
 <techdetail><p>If you have the Max Package installed, the pair of send and receives are included as a 'clipping': from <i>Edit Mode</i>, ctrl + click anywhere, and select 'Paste From' > Collab-Hub Modules > to_from_Server.maxpat.</p></techdetail>
 
 <h2>Try Sending Data to the Server</h2>
-<p>From the tutorial patch, try sending values to the server. Click on the event <m>message boxes</m>, change the <m>number box</m> value, and move the XY <o>pictslider</o>. All the values should be sent to the server, and you should be able to see the those messages on the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a>. </p>
+<p>From the tutorial patch, try sending values to the server. Click on the event <m>message boxes</m>, change the <m>number box</m> value, and move the XY <o>pictslider</o>. All the values should be sent to the server, and you should be able to see those messages on the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a>. </p>
 
 <p>You might have noticed that all the modes in the max patch are all 'push' mode. Push mode means that the data is sent to the target, and the target does not need to do anything to receive the data -- this will be the simplest way to check if the data is being sent to the right place. In a later tutorial, we will see how to use the 'publish' mode.</p>
 

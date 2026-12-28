@@ -74,6 +74,9 @@
 <h2>Disconnecting from the server</h2>
 <p>To disconnect from the server, click on the <m>Disconnect</m> button. </p>
 
+<h2>If the connection is lost</h2>
+<p>If the connection drops, the <m>Connect</m> button says '<m>Reconnecting</m>' while the module looks for the server again. You do not need to do anything: the button changes to '<m>Disconnect</m>' once you are back. Click on '<m>Reconnecting</m>' if you want it to stop trying.</p>
+
 <h2>Change your Username</h2>
 <p>You can change your username by clicking on your username -- a dialog window will appear. </p>
 <p>After you have input a new username, click on '<m>OK</m>'.</p>

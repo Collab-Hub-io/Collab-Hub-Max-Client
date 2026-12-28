@@ -95,7 +95,7 @@
 									"presentation" : 1,
 									"presentation_linecount" : 6,
 									"presentation_rect" : [ 10.0, 134.5, 606.0, 87.0 ],
-									"text" : "Events can be considered occurances with no attached data -- like named 'bangs' in Max.\n\nThe CH-Events module shows 'Published' events. \nIn order for you to receive a Published event, you must Observe that event. \n\nIf you do not want to publish or observe controls, you can easily just our 'PUSH' model. "
+									"text" : "Events can be considered occurrences with no attached data -- like named 'bangs' in Max.\n\nThe CH-Events module shows 'Published' events. \nIn order for you to receive a Published event, you must Observe that event. \n\nIf you do not want to publish or observe events, you can easily just use our 'PUSH' model. "
 								}
 
 							}
@@ -537,7 +537,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 660.5, 519.0, 74.0 ],
-									"text" : "Load up our Web Test Page. http://CH-Server.herokuapp.com. \n\nScroll halfway down the page and find the section labeled 'Published Events'. The published event should listed. Click Observe. Retrigger the Event (Step #1) and check the web browser's 'Incoming Messages'."
+									"text" : "Load up our Web Test Page. https://server.collab-hub.io. \n\nScroll halfway down the page and find the section labeled 'Published Events'. The published event should be listed. Click Observe. Retrigger the Event (Step #1) and check the web browser's 'Incoming Messages'."
 								}
 
 							}
@@ -758,7 +758,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 111.0, 425.0, 33.0 ],
-									"text" : "When an Event is published and is available, you can observe that event. You observe events in Max with the CH-Events."
+									"text" : "When an Event is published and is available, you can observe that event. You observe events in Max with CH-Events."
 								}
 
 							}
@@ -771,7 +771,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 599.0, 656.333330869674683, 298.0, 37.0 ],
-									"text" : "Stop observing an event by selecting in in the middle umenu below the list of 'ObservedEvents'"
+									"text" : "Stop observing an event by selecting it in the middle umenu, below the list of 'ObservedEvents'."
 								}
 
 							}
@@ -784,7 +784,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 599.0, 585.333330869674683, 298.0, 64.0 ],
-									"text" : "All observable events are listed in the 'AvailableEvents' list. \nToggle 'Details' to see for information on each event. "
+									"text" : "'AvailableEvents' lists the events you can observe. 'Available' turns that list on or off. \nToggle 'Details' to see more about each event."
 								}
 
 							}
@@ -816,7 +816,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 104.0, 860.5, 327.0, 47.0 ],
-									"text" : "Go back to the web browser and push the webEvent button again. Now that you're observing the event, you should receive all future occurances. "
+									"text" : "Go back to the web browser and push the webEvent button again. Now that you're observing the event, you should receive all future occurrences. "
 								}
 
 							}
@@ -904,7 +904,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 451.0, 425.0, 47.0 ],
-									"text" : "On the browser, click the button cooresponding to 'event webEvent1'.\nThis is a 'publish all' event, which means it's a PUSH mode event, available to all users. "
+									"text" : "On the browser, click the button corresponding to 'event webEvent1'.\nThis is a 'publish all' event, which means it's a PUBLISH mode event that other users have to observe first before they can receive it."
 								}
 
 							}
@@ -1042,7 +1042,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 83.5, 373.0, 368.0, 33.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. http://CH-Server.herokuapp.com"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}

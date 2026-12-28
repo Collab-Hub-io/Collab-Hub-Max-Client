@@ -104,7 +104,7 @@
 					"presentation" : 1,
 					"presentation_linecount" : 2,
 					"presentation_rect" : [ 10.0, 652.800009727478027, 553.0, 38.0 ],
-					"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. https://server.collab-hub.io/timer.html"
+					"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io/timer.html"
 				}
 
 			}

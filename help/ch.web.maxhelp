@@ -85,7 +85,7 @@
 					"presentation" : 1,
 					"presentation_linecount" : 2,
 					"presentation_rect" : [ 50.0, 700.0, 314.0, 37.0 ],
-					"text" : ";\rmax launchbrowser https://server.collab-hub.io/timer.html"
+					"text" : ";\rmax launchbrowser https://server.collab-hub.io"
 				}
 
 			}
@@ -102,7 +102,7 @@
 					"presentation" : 1,
 					"presentation_linecount" : 2,
 					"presentation_rect" : [ 10.0, 652.800009727478027, 553.0, 38.0 ],
-					"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. https://server.collab-hub.io/timer.html"
+					"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 				}
 
 			}
@@ -119,7 +119,7 @@
 					"presentation" : 1,
 					"presentation_linecount" : 16,
 					"presentation_rect" : [ 706.000010371208191, 220.800003290176392, 182.0, 241.0 ],
-					"text" : "Join a room. \n\nHide different part of the interface to reduce distractions during performance.\n\nClick Normal View to Change into Phone View -- this reduces distractions even more and enlarges the text size. \n\nIf you join a timer room with the time already started, you will sync up. "
+					"text" : "The Web Interface acts as another user on the server.\n\nUse it to test your patch: send and receive data, join rooms, observe published data and chat.\n\nIt is in the space 'hub', so CH-Client needs to be in 'hub' too."
 				}
 
 			}

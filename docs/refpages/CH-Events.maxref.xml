@@ -10,6 +10,7 @@
 	<description>
 		One method of sharing data is through Publishing and Observing Events.
 		When an Event is published and is available, you can observe that Event. You observe Events in Max with the CH-Events module.
+	The Available button turns the list of available events on or off, along with the Observe menu. It is on by default. Events you already observe keep arriving. CH-Client keeps the choice until you close it.
 <illustration><img src="images/CH-Events-Module.png" /></illustration>
 	</description>
 	

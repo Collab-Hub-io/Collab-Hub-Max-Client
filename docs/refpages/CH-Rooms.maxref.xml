@@ -9,6 +9,7 @@
 	
 	<description>
 	Users can create, join, and leave rooms. Rooms may be used to share data (Controls and Events).
+	The Available button turns the list of rooms you could join on or off, along with the Join menu. It is on by default. Rooms you are in are not affected. CH-Client keeps the choice until you close it.
 	<illustration><img src="images/CH-Rooms-Module.png" /></illustration>
 	</description>
 	

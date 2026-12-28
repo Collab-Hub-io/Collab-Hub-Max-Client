@@ -9,7 +9,7 @@
   <h1>Collab-Hub Package</h1>
   <p> Collab-Hub is a server-based networking tool for sharing control data and 
 events between creative applications - built off Node.Js and libraries we've 
-written it work with Max, PD, Arduino, Web, JS libraries, and more. These modules are part of the Max client.
+written to work with Max, PD, Arduino, Web, JS libraries, and more. These modules are part of the Max client.
   </p>
   <p>
     Other clients for Collab-Hub can be found at <a href="http://www.collab-hub.io">http://www.collab-hub.io</a>.
@@ -22,13 +22,17 @@ written it work with Max, PD, Arduino, Web, JS libraries, and more. These module
     <li>
       <openfilelink filename="ch.chat.maxhelp">CH-Chat</openfilelink> - Chat with other users.</li>
     <li>
-      <openfilelink filename="ch.events.maxhelp">CH-Events</openfilelink> - Observe Event data.</li>
+      <openfilelink filename="ch.events.maxhelp">CH-Events</openfilelink> - See published events and choose the ones to observe.</li>
     <li>
-      <openfilelink filename="ch.controls.maxhelp">CH-Controls</openfilelink> - Observe Control data.</li>
+      <openfilelink filename="ch.controls.maxhelp">CH-Controls</openfilelink> - See published controls and choose the ones to observe.</li>
     <li>
       <openfilelink filename="ch.rooms.maxhelp">CH-Rooms</openfilelink> - Create, Join, and Leave Rooms on the server.</li>
     <li>
-      <openfilelink filename="ch.clienttesting.maxhelp">CH-ClientTesting</openfilelink> - Connect to the Collab-Hub Server.</li>
+      <openfilelink filename="ch.client-testing.maxhelp">CH-ClientTesting</openfilelink> - Connect to the Collab-Hub Server, with messages for debugging.</li>
+    <li>
+      <openfilelink filename="ch.timer.maxhelp">CH-Timer</openfilelink> - Share a timer with other users.</li>
+    <li>
+      <openfilelink filename="ch.web.maxhelp">CH-Web</openfilelink> - Open the Web Interface inside Max.</li>
     <li>
       <openfilelink filename="Collab-Hub Modules.maxpat">Collab-Hub Modules All Together</openfilelink>
     </li>
@@ -54,7 +58,7 @@ written it work with Max, PD, Arduino, Web, JS libraries, and more. These module
     <li>
       <link type="tutorial" module="max" name="04-Rooms">Tutorial 04</link>: Rooms</li>
     <li>
-      <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 04</link>: Push and Publish</li>
+      <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 05</link>: Push and Publish</li>
   </ul>
 
   <h2>Concepts</h2>
@@ -78,7 +82,7 @@ written it work with Max, PD, Arduino, Web, JS libraries, and more. These module
     <li>
       <openfilelink filename="CH-Sequencer-Trader.maxpat">Sequencer Trader</openfilelink> 	  - Collaboratively create a drum sequence</li>
     <li>
-      <openfilelink filename="Mapping-Strategies.maxpat">Mapping Mapping-Strategies.maxpat</openfilelink> 	- Examples in creative mapping.</li>
+      <openfilelink filename="Mapping-Strategies.maxpat">Mapping Strategies</openfilelink> 	- Examples in creative mapping.</li>
   </ul>
   <cr/>
 

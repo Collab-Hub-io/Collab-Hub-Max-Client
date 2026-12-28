@@ -1,4 +1,4 @@
-# Collab-Hub Max Client 0.3.6
+# Collab-Hub Max Client 0.3.9
 
 <br/>
 
@@ -25,7 +25,7 @@ The Collab-Hub Max Client is based on [NodeForMax](https://docs.cycling74.com/no
 0. This current version is intended as a Max Package. If you've downloaded this package from Max Package Manager, you can skip all remaining steps.
 1. If you DID NOT download this package from the Max Package Manager, please take the following steps to manually add this as a Max Package. This will ensure all the available refpages, docs, and templates are available to you.
 2. Download the Collab-Hub-Max-Client folder from GitHub using the green Code button near the top of this page. Either choose "Download ZIP" or, if you're comfortable using git, you can clone the repo.
-3. Move this entire folder into your **~/Documents/Max 8/Packages folder**. IF you are using Git to clone this repo, you can create an 'alias' and place that alias folder in the Max Packages folder.
+3. Move this entire folder into your **~/Documents/Max 9/Packages** folder (**~/Documents/Max 8/Packages** for Max 8). IF you are using Git to clone this repo, you can create an 'alias' and place that alias folder in the Max Packages folder.
 4. Start using Collab-Hub by opening _Collab-Hub Modules.maxpat_ from **Extras > Collab-Hub Modules** from the top menu bar.
 
    `If you have a previous version of this repository within Max's file structure / file preferences, Max might accidentally open the incorrect / older version of a module. Please remove references to older Collab-Hub Client, as these will be the most up-to-date and stable.`
@@ -76,14 +76,14 @@ Each of the modules is designed to implement a specific function or group of rel
 
 The **CH-Client** module is the bare minimum needed to connect to Collab-Hub. It is possible to build a setup using only this module if you do not require the functions of the other modules.
 
-- **Enabled/Disabled:** Click to enable or disable the module.
 - **Change Username:** Click to change username from the automatically generated username (e.g. User000) to something else.
 - **Space:** Shows the space (namespace) this client joins. Click it to type another one, such as `hub`, `osu` or `s/fancy-koala-1324`, or paste the space's web address. If the client is connected, it reconnects in the new space. The choice is saved in `config.json`.
 - **Connect:** Toggle the Connect button to connect/disconnect from the Collab-Hub server. It says **Reconnecting** while the client looks for the server again after a lost connection. Press it then to stop trying.
+- **Server:** Shows the server this client connects to. Click it to choose another one or to type an address. The choice is saved in `config.json`. Disconnect and connect again to use it.
 - **Connect Status:** The LED next to the **Connect** button will light up to confirm a successful connection.
 - **Flags:** Toggling the **Flags** button on/off determines whether or not incoming controls and events are prepended with a username flag (e.g. for routing purposes).
 - **Simple Chat:** As the name implies, this is a text box for sending chat messages to all other users.
-- **Users Display:** This window displays the usernames of all connected users.
+- **Users Display:** This window displays the usernames of all connected users in your space.
 
 <img src="media/img/for-readme/Client-Cap.png" alt="CH-Client module" height="169"/>
 
@@ -91,7 +91,7 @@ The **CH-Client** module is the bare minimum needed to connect to Collab-Hub. It
 
 ### CH-Chat
 
-The **CH-Chat** module provides extended chat functionality. Incoming chat messages post to the Max console window.
+The **CH-Chat** module provides extended chat functionality. Incoming chat messages appear in the module, with the latest at the top.
 
 - **all:** Chat messages are sent to all users.
 - **user:** Chat messages are sent to one specific user (dropdown menu with usernames is provided below the text box).
@@ -113,7 +113,7 @@ The **CH-Rooms** module provides the ability to create, join, and leave rooms on
 - **Leave:** Select a room name from the dropdown menu to leave a room that you are currently in.
 - **MyRooms:** A display that lists all of the rooms that you are currently in.
 
-<img src="media/img/for-readme/Rooms-Cap.jpeg" alt="CH-Rooms module" height="169"/>
+<img src="media/img/for-readme/Rooms-Cap.png" alt="CH-Rooms module" height="169"/>
 
 <br/>
 
@@ -130,7 +130,7 @@ The **CH-Controls** module provides a way to see and manage your control headers
 - **ObservedControls:** A display that lists the controls you are currently observing.
 - **Stop:** Choose an available control header from the dropdown menu to stop observing (you will no longer receive this control data).
 
-<img src="media/img/for-readme/Controls-Cap.jpeg" alt="CH-Controls module" height="169"/>
+<img src="media/img/for-readme/Controls-Cap.png" alt="CH-Controls module" height="169"/>
 
 <br/>
 
@@ -147,7 +147,16 @@ The **CH-Events** module provides a way to see and manage your event headers and
 - **ObservedEvents:** A display that lists the events you are currently observing.
 - **Stop:** Choose an available event header from the dropdown menu to stop observing (you will no longer receive this event).
 
-<img src="./media/img/for-readme/Events-Cap.jpeg" alt="CH-Events module" height="169"/>
+<img src="media/img/for-readme/Events-Cap.png" alt="CH-Events module" height="169"/>
+
+<br/>
+
+### CH-Timer and CH-Web
+
+These two modules show web pages inside Max. They do not use CH-Client.
+
+- **CH-Timer:** A timer that people in the same timer room share, for keeping time together in a performance.
+- **CH-Web:** The Collab-Hub Web Interface, which acts as another user. It is handy for testing.
 
 <br/>
 
@@ -183,7 +192,15 @@ For example, a valid published control message would look like this:
 
     push all bang
 
-For **pushed and published** controls/events, the target should be a username, room name, or the word 'all' (sent to everyone).
+For **pushed and published** controls/events, the target should be a username, room name, or the word 'all' (sent to everyone in your space).
+
+**Controls** can move as fast as you like. Each control sends about one value every 30 ms, and always its latest one. Up to 12 values can go out at once, so a chord such as this one arrives complete:
+
+    push all note 60 100, push all note 64 100, push all note 67 100
+
+In a long, dense stream of notes, give each voice or pitch its own header.
+
+**Events** are never held back. An event sent while the connection is lost is not sent later, and the Max Console says so. The first publish of an event is the exception, because it only announces the event.
 
 <br/>
 
@@ -213,7 +230,11 @@ This makes it easy in Max to route incoming data (e.g. using the _route_ or _sel
 
 ## Other Commands
 
-Much of the functionality below is built into dropdown menus, buttons, and toggles of the modules. However, you can also implement them manually in your patch if you prefer by sending the following commands to any module inlet or a _send toCH-Server_ object.
+Much of the functionality below is built into dropdown menus, buttons, and toggles of the modules. However, you can also implement them manually in your patch if you prefer by sending the following commands to any module inlet or a _send toCH-Server_ object. They work once CH-Client is connected.
+
+Connect or disconnect (only into the inlet of CH-Client):
+
+    connect '0/1'
 
 Change username:
 
@@ -267,13 +288,13 @@ Start observing a published event:
 
     observeEvent 'header'
 
-Stop observing a published control:
+Stop observing a published event:
 
     unobserveEvent 'header'
 
 Start/stop observing all published events:
 
-    observeAllEvents 'header'
+    observeAllEvents '0/1'
 
 Clear a published event header from the server:
 
@@ -309,12 +330,14 @@ Users can initialize some settings at the time of connection by changing entries
     {
         "namespace": "hub",
         "username": "",
-        "server": ""
+        "password": "",
+        "server": "https://server.collab-hub.io"
     }
 
 - **namespace:** The default Collab-Hub collective namespace is "hub". You can also change this with the **Space** button on the CH-Client module. Contact us if you think you or your group may have a need for your own namespace.
 - **username:** By default, a random username is assigned in the format 'User000' if this entry is empty. You can have your username set to something else at the time of connection by entering it here (assuming that the username is not already in use by someone else). Usernames can always be changed after connection from within Max.
-- **server:** This is should only be changed for personal debugging purposes. At the moment, there are no other Collab-Hub servers (out in the wild).
+- **password:** Only needed with an account. Leave it empty to join as a guest.
+- **server:** The Collab-Hub server to connect to. You can also change this with the **Server** button on the CH-Client module, for example when you run your own server.
 - **lists:** Optional. The lists you want, such as `"allUsers myRooms"`, or `"none"`. Without it you get all of them. See the `lists` message under Other Commands for the names.
 
 ---
@@ -338,7 +361,7 @@ Users can initialize some settings at the time of connection by changing entries
   - The server window opens at the size of its contents.
   - The `thisClient` message no longer stops the client script.
   - The client logs in as a guest, or with the `username` and `password` in `config.json`. Servers without logins still work.
-  - The tutorials, help and reference pages explain Spaces, with new pictures of CH-Client.
+  - The READMEs, tutorials, help and reference pages describe Spaces, the **Available** buttons, chords and lost connections, with new pictures of the modules.
   - Updated the connection library, socket.io-client, from 4.0.0 to 4.8.4.
 
 - #0.3.9

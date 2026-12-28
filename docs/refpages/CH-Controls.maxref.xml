@@ -9,7 +9,8 @@
 	
 	<description>
 		One method of sharing data is through Publishing and Observing Controls.
-		When a Control is published and is available, you can observe that Control. You observe Controls in Max with the CH-Control module.
+		When a Control is published and is available, you can observe that Control. You observe Controls in Max with the CH-Controls module.
+	The Available button turns the list of available controls on or off, along with the Observe menu. It is on by default. Controls you already observe keep arriving. CH-Client keeps the choice until you close it.
 	<illustration><img src="images/CH-Controls-Module.png" /></illustration>
 	</description>
 	

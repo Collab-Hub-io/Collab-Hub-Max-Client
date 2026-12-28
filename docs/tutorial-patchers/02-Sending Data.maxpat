@@ -37,7 +37,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 0,
 					"patching_rect" : [ 969.000019371509552, 614.166646659374237, 154.999996960163116, 39.0 ],
-					"text" : "Messages fom the server "
+					"text" : "Messages from the server "
 				}
 
 			}
@@ -88,7 +88,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 0,
 					"patching_rect" : [ 348.000019371509552, 307.16665655374527, 154.999996960163116, 39.0 ],
-					"text" : "Messages fom the server "
+					"text" : "Messages from the server "
 				}
 
 			}
@@ -223,7 +223,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 0,
 					"patching_rect" : [ 17.5, 359.666666507720947, 154.999996960163116, 39.0 ],
-					"text" : "Messages fom the server "
+					"text" : "Messages from the server "
 				}
 
 			}

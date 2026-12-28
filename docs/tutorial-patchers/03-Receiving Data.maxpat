@@ -275,7 +275,7 @@
 					"patching_rect" : [ 715.000019371509552, 659.66665655374527, 154.999996960163116, 39.0 ],
 					"presentation" : 1,
 					"presentation_rect" : [ 715.000019371509552, 659.66665655374527, 154.999996960163116, 39.0 ],
-					"text" : "Messages fom the server "
+					"text" : "Messages from the server "
 				}
 
 			}
@@ -572,7 +572,7 @@
 					"patching_rect" : [ 17.5, 359.666666507720947, 154.999996960163116, 39.0 ],
 					"presentation" : 1,
 					"presentation_rect" : [ 17.5, 359.666666507720947, 154.999996960163116, 39.0 ],
-					"text" : "Messages fom the server "
+					"text" : "Messages from the server "
 				}
 
 			}

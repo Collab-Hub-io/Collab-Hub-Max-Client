@@ -126,7 +126,7 @@
 									"presentation" : 1,
 									"presentation_linecount" : 6,
 									"presentation_rect" : [ 10.0, 134.5, 606.0, 87.0 ],
-									"text" : "Controls are data with a 'header'. Think: Key / Values.\n\nThe CH-Controls module shows 'Published' events. \nIn order for you to received a Published event, you must Observe that event. \n\nIf you do not want to publish or observe controls, you can easily just our 'PUSH' model. "
+									"text" : "Controls are data with a 'header'. Think: Key / Values.\n\nThe CH-Controls module shows 'Published' controls. \nIn order for you to receive a Published control, you must Observe that control. \n\nIf you do not want to publish or observe controls, you can easily just use our 'PUSH' model. "
 								}
 
 							}
@@ -534,7 +534,7 @@
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
 									"patching_rect" : [ 97.0, 604.0, 165.0, 22.0 ],
-									"text" : "publish all maxEvent42"
+									"text" : "publish all maxSlider42 64"
 								}
 
 							}
@@ -633,7 +633,7 @@
 									"filename" : "helpname.js",
 									"id" : "obj-12",
 									"ignoreclick" : 1,
-									"jsarguments" : [ "CH-Events" ],
+									"jsarguments" : [ "CH-Controls" ],
 									"maxclass" : "jsui",
 									"numinlets" : 1,
 									"numoutlets" : 1,
@@ -688,7 +688,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 697.5, 519.0, 60.0 ],
-									"text" : "Load up our Web Text Page. http://CH-Server.herokuapp.com. \nScroll halfway down the page and find the section labeled 'Published Events'. The published event should listed. Click Observe. Change a slider value (Step #1) and check the web browser's 'Incoming Messages'."
+									"text" : "Load up our Web Test Page. https://server.collab-hub.io. \nScroll halfway down the page and find the section labeled 'Published Controls'. The published control should be listed. Click Observe. Publish the control again (Step #1) and check the web browser's 'Incoming Messages'."
 								}
 
 							}
@@ -940,7 +940,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 111.0, 425.0, 33.0 ],
-									"text" : "When an Control is published and is available, you can observe that Control. You observe control in Max with the CH-Control."
+									"text" : "When a Control is published and is available, you can observe that Control. You observe controls in Max with CH-Controls."
 								}
 
 							}
@@ -952,7 +952,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 599.0, 631.333330869674683, 298.0, 33.0 ],
-									"text" : "Stop observing an event by selecting in in the middle umenu below the list of 'ObservedEvents'"
+									"text" : "Stop observing a control by selecting it in the middle umenu, below the list of 'ObservedControls'."
 								}
 
 							}
@@ -964,7 +964,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 599.0, 570.333330869674683, 298.0, 47.0 ],
-									"text" : "All observable events are listed in the 'AvailableEvents' list. \nToggle 'Details' to see for information on each event. "
+									"text" : "'AvailableControls' lists the controls you can observe. 'Available' turns that list on or off. \nToggle 'Details' to see more about each control."
 								}
 
 							}
@@ -996,7 +996,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 120.0, 900.0, 327.0, 47.0 ],
-									"text" : "Go back to the web browser and move the webSlider1 button again. Now that you're observing the Control you should receive all future occurances. "
+									"text" : "Go back to the web browser and move the webSlider1 button again. Now that you're observing the Control you should receive all future occurrences. "
 								}
 
 							}
@@ -1072,7 +1072,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 451.0, 427.0, 47.0 ],
-									"text" : "On the browser, click the button cooresponding to 'control webSlider1'.\nThis is a 'publish all' Control, which means it's a PUBLISH mode Control that other users have to observe first before they can receive future messages."
+									"text" : "On the browser, click the button corresponding to 'control webSlider1'.\nThis is a 'publish all' Control, which means it's a PUBLISH mode Control that other users have to observe first before they can receive future messages."
 								}
 
 							}
@@ -1211,7 +1211,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 53.0, 379.5, 368.0, 20.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. "
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. "
 								}
 
 							}
@@ -1274,7 +1274,7 @@
 									"filename" : "helpname.js",
 									"id" : "obj-12",
 									"ignoreclick" : 1,
-									"jsarguments" : [ "CH-Events" ],
+									"jsarguments" : [ "CH-Controls" ],
 									"maxclass" : "jsui",
 									"numinlets" : 1,
 									"numoutlets" : 1,

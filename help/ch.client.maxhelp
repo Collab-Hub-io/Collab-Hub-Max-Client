@@ -152,6 +152,45 @@
 							}
 , 							{
 								"box" : 								{
+									"id" : "obj-40",
+									"maxclass" : "message",
+									"numinlets" : 2,
+									"numoutlets" : 1,
+									"outlettype" : [ "" ],
+									"patching_rect" : [ 660.0, 157.0, 150.0, 22.0 ],
+									"text" : "lists availableControls 0"
+								}
+
+							}
+, 							{
+								"box" : 								{
+									"id" : "obj-41",
+									"maxclass" : "message",
+									"numinlets" : 2,
+									"numoutlets" : 1,
+									"outlettype" : [ "" ],
+									"patching_rect" : [ 660.0, 197.0, 150.0, 22.0 ],
+									"text" : "lists availableControls 1"
+								}
+
+							}
+, 							{
+								"box" : 								{
+									"fontface" : 0,
+									"fontname" : "Lato",
+									"fontsize" : 12.0,
+									"id" : "obj-42",
+									"linecount" : 4,
+									"maxclass" : "comment",
+									"numinlets" : 1,
+									"numoutlets" : 0,
+									"patching_rect" : [ 822.0, 157.0, 130.0, 64.0 ],
+									"text" : "Turn the list of available controls off or on (same as the Available button)"
+								}
+
+							}
+, 							{
+								"box" : 								{
 									"fontface" : 0,
 									"fontname" : "Lato",
 									"fontsize" : 12.0,
@@ -185,7 +224,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 74.0, 322.0, 33.0 ],
-									"text" : "Commands can be sent into the Client Module. These commands are analogs to the UI available on the Module."
+									"text" : "Commands can be sent into the Client Module. These commands match the buttons on the module. See the reference page for all of them."
 								}
 
 							}
@@ -290,7 +329,7 @@
 									"mode" : 0,
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 10.0, 121.5, 627.0, 135.0 ],
+									"patching_rect" : [ 10.0, 121.5, 955.0, 135.0 ],
 									"proportion" : 0.5
 								}
 
@@ -307,6 +346,20 @@
 								"patchline" : 								{
 									"destination" : [ "obj-14", 0 ],
 									"source" : [ "obj-18", 0 ]
+								}
+
+							}
+, 							{
+								"patchline" : 								{
+									"destination" : [ "obj-1", 0 ],
+									"source" : [ "obj-40", 0 ]
+								}
+
+							}
+, 							{
+								"patchline" : 								{
+									"destination" : [ "obj-1", 0 ],
+									"source" : [ "obj-41", 0 ]
 								}
 
 							}
@@ -620,7 +673,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 23.0, 501.0, 553.0, 38.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. http://CH-Server.herokuapp.com"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}
@@ -634,7 +687,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 327.0, 550.0, 69.0 ],
-									"text" : "The CH-Client Module connects tot CH-Server. \nAll other CH Modules receive data from CH-Client. \n\nOnce connected to the Collab-Hub server, sending and receiving data and chat is possible."
+									"text" : "The CH-Client Module connects to the Collab-Hub server. \nAll other CH Modules receive data from CH-Client. \n\nOnce connected to the Collab-Hub server, sending and receiving data and chat is possible."
 								}
 
 							}
@@ -668,7 +721,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 365.0, 138.0, 195.0, 185.0 ],
-									"text" : "Connect to Server by click 'Connect'\n\nOnce connected, Max Console will print \"You're in Namespace...\" and your space.\n\nOnce connected, you can change your Username or Space (by clicking on their buttons) or Disconnect."
+									"text" : "Connect to Server by clicking 'Connect'\n\nOnce connected, Max Console will print \"You're in Namespace...\" and your space.\n\nOnce connected, you can change your Username or Space (by clicking on their buttons) or Disconnect.\n\n'Reconnecting' means the connection was lost."
 								}
 
 							}
@@ -1389,7 +1442,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 44.0, 202.5, 461.0, 38.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. http://CH-Server.herokuapp.com"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}
@@ -2097,7 +2150,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 25.0, 300.0, 389.0, 38.0 ],
-									"text" : "Connect to the Collab-Hub Server and load up our Web Text Page. http://CH-Server.herokuapp.com"
+									"text" : "Connect to the Collab-Hub Server and load up our Web Test Page. https://server.collab-hub.io"
 								}
 
 							}
@@ -2111,7 +2164,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 0,
 									"patching_rect" : [ 10.0, 127.0, 548.0, 69.0 ],
-									"text" : "Data can be sent in two main ways.\n\n1. All Collab-Hub Modules have one can take incoming data messages.\n2. CH-Client receives data messages through 'toCH-Server'."
+									"text" : "Data can be sent in two main ways.\n\n1. All Collab-Hub Modules have one inlet that can take incoming data messages.\n2. CH-Client receives data messages through 'toCH-Server'."
 								}
 
 							}

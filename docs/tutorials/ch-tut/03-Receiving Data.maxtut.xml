@@ -67,14 +67,14 @@
 
 <illustration><img src="images/02_CH-Client_inlets_outlets.png" width="50%"/>The first inlet and outlet of the CH-Client module can receive and send messages to and from the Server.</illustration>
 
-<p>The <o>CH-Client</o> module also is sending data messages from the server through the <o>send</o> object with the 'fromServer' argument. The CH-Client module can send data messages to the server with the <o>receive</o> object with the 'toServer' argument. See the <o>CH-Client</o> module for more details. </p>
+<p>The <o>CH-Client</o> module also is sending data messages from the server through the <o>send</o> object with the 'fromCH-Server' argument. The CH-Client module can send data messages to the server with the <o>receive</o> object with the 'toCH-Server' argument. See the <o>CH-Client</o> module for more details. </p>
 
-<illustration><img src="images/02_to_and_from_Server.png" width="50%"/>The send and receive objects with 'fromServer' and 'toServer' can be useful in complex patches.</illustration>
+<illustration><img src="images/02_to_and_from_Server.png" width="50%"/>The send and receive objects with 'fromCH-Server' and 'toCH-Server' can be useful in complex patches.</illustration>
 
 <techdetail><p>If you have the Max Package installed, the pair of send and receives are included as a 'clipping': from <i>Edit Mode</i>, ctrl + click anywhere, and select 'Paste From' > Collab-Hub Modules > to_from_Server.maxpat.</p></techdetail>
 
 <h2>Try Receiving Data</h2>
-<p>From the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a>, click WebEvent3 or maniplate WebSlider3 -- these two elements are Mode "push" and target "all", so these messages will be sent to all clients in the same space. More details on Push / Publish modes in the next tutorial. Incoming messages will arrive through the first outlet of the <o>CH-Client</o> module or from the <o>Receive</o> object with keyword 'fromServer'. Use the <o>route</o> object to send data through the appropriate outlet based on the header.</p>
+<p>From the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a>, click WebEvent3 or manipulate WebSlider3 -- these two elements are Mode "push" and target "all", so these messages will be sent to all clients in the same space. More details on Push / Publish modes in the next tutorial. Incoming messages will arrive through the first outlet of the <o>CH-Client</o> module or from the <o>Receive</o> object with keyword 'fromCH-Server'. Use the <o>route</o> object to send data through the appropriate outlet based on the header.</p>
 
 <techdetail><h2>'I'm trying the Web Interface but not all messages are being received'</h2><p>The Web Interface is demonstrating a few different Modes and Targets -- and they affect how messages are sent. The next tutorials will cover <b>publish</b> and <b>rooms</b> -- which affect how you can send and receive data. For right now, try using the elements that say 'push all'.</p><p>If nothing arrives at all, check that Max and the Web Interface are in the same <b>space</b>. The Web Interface at https://server.collab-hub.io is in the space 'hub'. To use the Web Interface in another space, open the web address of that space.</p></techdetail>
 

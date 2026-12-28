@@ -36,7 +36,7 @@
 					"numoutlets" : 1,
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 559.833333333333485, 182.0, 335.0, 49.0 ],
-					"text" : ";\rmax launch_browser https://ch-server.herokuapp.com/drum-demo.html"
+					"text" : ";\rmax launch_browser https://server.collab-hub.io/drum-demo.html"
 				}
 
 			}
