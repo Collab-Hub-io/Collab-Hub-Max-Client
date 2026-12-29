@@ -160,7 +160,7 @@ The **CH-OSC** module connects Collab-Hub to programs that speak OSC, such as To
 - **My messages as OSC:** Sends a copy of your own controls and events to your OSC program, such as `push all slider1 0.5`. They still go to the hub.
 - **Send to** and **port** (left): The computer and port your OSC program listens on. `127.0.0.1` is this computer.
 - **Plain addresses:** When it is on, the control `1/fader1` goes out as `/1/fader1` instead of `/control/1/fader1`, which suits touch controllers. Events always start with `/event/`.
-- **OSC to the hub** and **port** (right): Listens for OSC on that port and pushes it to the hub. Any program on your network can send to it.
+- **OSC out to CH** and **port** (right): Listens for OSC on that port and pushes it to the hub. Any program on your network can send to it.
 - **Send to** (right): Who gets those messages: `all`, a room or a username.
 
 | OSC | Collab-Hub |

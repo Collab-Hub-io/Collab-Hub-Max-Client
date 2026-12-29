@@ -1111,9 +1111,9 @@
 						1.0
 					],
 					"usebgoncolor": 1,
-					"texton": "OSC to the hub",
+					"texton": "OSC out to CH",
 					"fontsize": 11.0,
-					"text": "OSC to the hub",
+					"text": "OSC out to CH",
 					"hint": "Listen for OSC and send it to the hub",
 					"patching_rect": [
 						580.0,
