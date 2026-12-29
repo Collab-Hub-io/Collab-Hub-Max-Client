@@ -104,6 +104,7 @@
     "templates": ["collab-hub-template.maxpat"],
     "clippings": [
       "to_from_Server.maxpat",
+      "OSC send and receive.maxpat",
       "Collab-Hub Objects/CH-Client.maxpat",
       "Collab-Hub Objects/CH-Chat.maxpat",
       "Collab-Hub Objects/CH-Controls.maxpat",
