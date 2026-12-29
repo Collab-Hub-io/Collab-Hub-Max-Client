@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<c74object name="CH-OSC">
+
+	<digest>
+	Connect programs that speak OSC to the Collab-Hub Server.
+	</digest>
+
+	<description>
+		Sends the controls and events you receive, your own ones, or both to an OSC program, and sends OSC messages to Collab-Hub. It works while CH-Client is connected. Everything is off at first. The Filter button passes only the names you type; synth/* is every name that starts with synth/.
+	</description>
+
+	<!--METADATA-->
+	<metadatalist>
+		<metadata name="author">Nick Hwang, Eric Sheffield, and Anthony T. Marasco</metadata>
+		<metadata name="tag">Collab-Hub</metadata>
+		<metadata name="tag">Networking</metadata>
+		<metadata name="tag">OSC</metadata>
+	</metadatalist>
+
+	<!--INLETS-->
+	<inletlist>
+		<inlet id="0" type="anything">
+			<digest>The word osc and a setting, such as osc host 192.168.1.20 or osc outPort 9000. The settings are incoming, mine, filter, names, plain, host, outPort, listen, inPort and target. Anything else goes to the Server.</digest>
+		</inlet>
+	</inletlist>
+
+	<!--OUTLETS-->
+	<outletlist>
+		<outlet id="0" type="anything">
+			<digest>Incoming data messages.</digest>
+		</outlet>
+	</outletlist>
+
+	<!--SEEALSO-->
+	<seealsolist>
+		<seealso name="CH-Client"/>
+		<seealso name="CH-Controls"/>
+		<seealso name="CH-Events"/>
+		<seealso name="CH-Rooms"/>
+	</seealsolist>
+
+</c74object>

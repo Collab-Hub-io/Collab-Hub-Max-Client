@@ -151,6 +151,36 @@ The **CH-Events** module provides a way to see and manage your event headers and
 
 <br/>
 
+### CH-OSC
+
+The **CH-OSC** module connects Collab-Hub to programs that speak OSC, such as TouchOSC, TouchDesigner or SuperCollider. There is nothing to run in Terminal. It works while CH-Client is connected, with your own username, space and rooms. Everything is off until you turn it on. Other people don't notice it, because messages on the hub stay normal controls and events.
+
+- **Incoming as OSC:** Sends the controls and events you receive to your OSC program.
+- **Filter:** When it is on, only the names next to it pass. Click the names to type them, with spaces between them. `synth/*` is every name that starts with `synth/`. When it is off, everything you receive passes. The filter doesn't apply to your own messages.
+- **My messages as OSC:** Sends a copy of your own controls and events to your OSC program, such as `push all slider1 0.5`. They still go to the hub.
+- **Send to** and **port** (left): The computer and port your OSC program listens on. `127.0.0.1` is this computer.
+- **Plain addresses:** When it is on, the control `1/fader1` goes out as `/1/fader1` instead of `/control/1/fader1`, which suits touch controllers. Events always start with `/event/`.
+- **OSC to the hub** and **port** (right): Listens for OSC on that port and pushes it to the hub. Any program on your network can send to it.
+- **Send to** (right): Who gets those messages: `all`, a room or a username.
+
+| OSC | Collab-Hub |
+| --- | --- |
+| `/control/synth/filter 440` | The control `synth/filter` |
+| `/event/go` | The event `go` |
+| `/1/fader1 0.5` | From OSC: the control `1/fader1`. An address without a value is an event. |
+| `/strings/control/bow 1` | From OSC: the control `bow`, for the room or person `strings` |
+| `/chat hello` | From OSC: a chat message |
+
+A bundle with a time tag waits until its time, up to a minute. The trip through the hub comes on top. Numbers always go out as decimal ones. What your OSC program sends straight back is ignored, so messages don't go round in circles.
+
+The settings last until you close the module. To keep them with your patch, send them to its inlet when the patch opens, for example from a _loadbang_:
+
+    osc host 192.168.1.20, osc outPort 9000, osc names go synth/*, osc filter 1, osc incoming 1
+
+The settings are `incoming`, `mine`, `filter`, `names`, `plain`, `host`, `outPort`, `listen`, `inPort` and `target`. You can open more than one CH-OSC module, for example one for each program.
+
+<br/>
+
 ### CH-Timer and CH-Web
 
 These two modules show web pages inside Max. They do not use CH-Client.
@@ -355,6 +385,7 @@ Users can initialize some settings at the time of connection by changing entries
   - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
   - CH-Client asks the hub only for the lists it uses. You can turn off more of them with the `lists` message or in `config.json`.
   - CH-Rooms, CH-Controls and CH-Events have an **Available** button that turns their list of available rooms, controls or events on or off.
+  - New module: CH-OSC, which connects OSC programs to Collab-Hub without a separate bridge.
   - The Connect button says "Reconnecting" while CH-Client looks for its server again after a lost connection.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.

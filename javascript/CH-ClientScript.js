@@ -10,6 +10,7 @@ const http = require("http"),
   https = require("https"),
   max = require("max-api"),
   io = require("socket.io-client"),
+  createOsc = require("./CH-OSC.js"),
   rawConfig = require("./config.json");
 
 // The space (namespace) to join, such as "hub" or "s/fancy-koala-1324". The web
@@ -569,11 +570,14 @@ const showReconnecting = (bool) => {
 
 const announcedEvents = new Set();
 
+// The first publish of an event only announces it.
+const announcesOnly = (outgoing) =>
+  outgoing.mode === "publish" && !announcedEvents.has(outgoing.header);
+
 // An event means "now", so one that happens during a dropout is not sent late.
-// The first publish of an event only announces it, so that one can wait.
+// One that only announces the event can wait.
 const sendEvent = (outgoing) => {
-  const announces =
-    outgoing.mode === "publish" && !announcedEvents.has(outgoing.header);
+  const announces = announcesOnly(outgoing);
   if (wasConnected && !socket.connected && !announces) {
     maxErrorHandler(`Not connected: event ${outgoing.header} was not sent.`);
     return;
@@ -581,6 +585,17 @@ const sendEvent = (outgoing) => {
   if (outgoing.mode === "publish") announcedEvents.add(outgoing.header);
   sendNow("event", outgoing);
 };
+
+// For the CH-OSC modules. What comes from OSC is not passed back to OSC.
+const osc = createOsc({
+  push: (type, target, header, values) => {
+    if (type === "chat") maxHandlers.chat(target, ...values);
+    else if (type === "event") sendEvent({ mode: "push", target, header });
+    else sendControl({ mode: "push", target, header, values });
+  },
+  show: (id, what, text) => max.outlet("oscState", id, what, text),
+  log: (text) => maxErrorHandler(text),
+});
 
 let senderFlag = false,
   controlDetail = false,
@@ -681,6 +696,9 @@ const maxHandlers = {
   // A module that opens asks for this, so that its button is right.
   listStates: showListStates,
 
+  // Settings from a CH-OSC module.
+  oscModule: (id, setting, ...values) => osc.set(id, setting, ...values),
+
   // Event & control broadcast
 
   publish: (...args) => {
@@ -691,10 +709,12 @@ const maxHandlers = {
       outgoing.target = args[0];
       outgoing.header = args[1];
       outgoing.values = args.slice(2);
+      osc.fromPatch("control", outgoing.header, outgoing.values);
       sendControl(outgoing);
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
+      if (!announcesOnly(outgoing)) osc.fromPatch("event", outgoing.header);
       sendEvent(outgoing);
     }
   },
@@ -705,10 +725,12 @@ const maxHandlers = {
       outgoing.target = args[0];
       outgoing.header = args[1];
       outgoing.values = args.slice(2);
+      osc.fromPatch("control", outgoing.header, outgoing.values);
       sendControl(outgoing);
     } else {
       outgoing.target = args[0];
       outgoing.header = args[1];
+      if (!announcesOnly(outgoing)) osc.fromPatch("event", outgoing.header);
       sendEvent(outgoing);
     }
   },
@@ -997,6 +1019,7 @@ socket.on("control", (incoming) => {
   let sender = incoming.from;
   let header = incoming.header;
   let values = incoming.values;
+  osc.fromHub("control", header, values, sender === _username);
   if (Array.isArray(values)) {
     if (senderFlag) {
       max.outlet(sender, header, ...values);
@@ -1011,6 +1034,7 @@ socket.on("control", (incoming) => {
 socket.on("event", (incoming) => {
   let sender = incoming.from;
   let header = incoming.header;
+  osc.fromHub("event", header, null, sender === _username);
   if (senderFlag) {
     max.outlet(sender, header);
   } else max.outlet(header);
