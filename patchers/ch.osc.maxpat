@@ -152,6 +152,22 @@
 			},
 			{
 				"box": {
+					"id": "obj-7",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"index": 0,
+					"comment": "what you receive as OSC, such as /control/slider1 0.5",
+					"patching_rect": [
+						1330.0,
+						190.0,
+						30.0,
+						30.0
+					]
+				}
+			},
+			{
+				"box": {
 					"id": "obj-10",
 					"maxclass": "newobj",
 					"text": "t l l l",
@@ -213,16 +229,17 @@
 				"box": {
 					"id": "obj-13",
 					"maxclass": "newobj",
-					"text": "route incoming mine filter names plain host outPort listen inPort target",
-					"numinlets": 11,
-					"numoutlets": 11,
+					"text": "route incoming mine filter names plain host outPort listen inPort target outlet",
+					"numinlets": 12,
+					"numoutlets": 12,
 					"patching_rect": [
 						330.0,
 						460.0,
-						474.8,
+						519.6,
 						22.0
 					],
 					"outlettype": [
+						"",
 						"",
 						"",
 						"",
@@ -458,16 +475,17 @@
 				"box": {
 					"id": "obj-26",
 					"maxclass": "newobj",
-					"text": "route outStatus inStatus lastOut lastIn",
-					"numinlets": 5,
-					"numoutlets": 5,
+					"text": "route outStatus inStatus lastOut lastIn osc",
+					"numinlets": 6,
+					"numoutlets": 6,
 					"patching_rect": [
 						760.0,
 						140.0,
-						263.6,
+						289.2,
 						22.0
 					],
 					"outlettype": [
+						"",
 						"",
 						"",
 						"",
@@ -734,7 +752,7 @@
 					"texton": "Incoming as OSC",
 					"fontsize": 11.0,
 					"text": "Incoming as OSC",
-					"hint": "Send the controls and events you receive to your OSC program",
+					"hint": "Send the controls and events you receive to your OSC program. The right outlet has them without this button",
 					"patching_rect": [
 						20.0,
 						320.0,
@@ -2013,6 +2031,37 @@
 			},
 			{
 				"box": {
+					"id": "obj-106",
+					"maxclass": "comment",
+					"text": "Right outlet: incoming OSC",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"fontname": "Arial",
+					"fontsize": 11.0,
+					"patching_rect": [
+						380.0,
+						730.0,
+						162.0,
+						20.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						124.0,
+						98.0,
+						162.0,
+						19.0
+					],
+					"textcolor": [
+						0.6,
+						0.8,
+						0.6,
+						1.0
+					],
+					"style": "velvet"
+				}
+			},
+			{
+				"box": {
 					"id": "obj-105",
 					"maxclass": "comment",
 					"text": "/strings/control/bow 1 goes to the room strings",
@@ -2440,6 +2489,18 @@
 					],
 					"destination": [
 						"obj-26",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-26",
+						4
+					],
+					"destination": [
+						"obj-7",
 						0
 					]
 				}

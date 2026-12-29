@@ -241,8 +241,9 @@
          ],
          "viewvisibility": 1,
          "numinlets": 1,
-         "numoutlets": 1,
+         "numoutlets": 2,
          "outlettype": [
+          "",
           ""
          ],
          "patching_rect": [
@@ -1046,6 +1047,386 @@
       80.0,
       22.0
      ],
+     "text": "p \"Inside Max\"",
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 0,
+       "revision": 9,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       0.0,
+       26.0,
+       1000.0,
+       790.0
+      ],
+      "gridsize": [
+       15.0,
+       15.0
+      ],
+      "showontab": 1,
+      "boxes": [
+       {
+        "box": {
+         "id": "obj-1",
+         "border": 0,
+         "filename": "helpname.js",
+         "ignoreclick": 1,
+         "jsarguments": [
+          "CH-OSC"
+         ],
+         "maxclass": "jsui",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "patching_rect": [
+          10.0,
+          10.0,
+          232.04000854492188,
+          57.599853515625
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-2",
+         "maxclass": "comment",
+         "text": "Use OSC inside Max",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          10.0,
+          78.0,
+          500.0,
+          21.0
+         ],
+         "fontsize": 13.0,
+         "fontface": 1
+        }
+       },
+       {
+        "box": {
+         "id": "obj-3",
+         "maxclass": "comment",
+         "text": "The right outlet has the controls and events you receive as OSC messages. No port and no udpreceive are needed, and 'Incoming as OSC' can stay off. This module works with the CH-Client on the Basic tab.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          10.0,
+          100.0,
+          900.0,
+          34.0
+         ],
+         "linecount": 2
+        }
+       },
+       {
+        "box": {
+         "id": "obj-4",
+         "maxclass": "bpatcher",
+         "name": "ch.osc.maxpat",
+         "bgmode": 0,
+         "border": 0,
+         "clickthrough": 0,
+         "enablehscroll": 0,
+         "enablevscroll": 0,
+         "lockeddragscroll": 0,
+         "lockedsize": 0,
+         "offset": [
+          0.0,
+          0.0
+         ],
+         "viewvisibility": 1,
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          50.0,
+          150.0,
+          580.0,
+          169.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-5",
+         "maxclass": "newobj",
+         "text": "route /control/webSlider3 /event/webEvent3",
+         "numinlets": 3,
+         "numoutlets": 3,
+         "patching_rect": [
+          340.0,
+          380.0,
+          251,
+          22.0
+         ],
+         "outlettype": [
+          "",
+          "",
+          ""
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-6",
+         "maxclass": "flonum",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          "bang"
+         ],
+         "parameter_enable": 0,
+         "patching_rect": [
+          340.0,
+          422.0,
+          60.0,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-7",
+         "maxclass": "button",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          "bang"
+         ],
+         "parameter_enable": 0,
+         "patching_rect": [
+          458.5,
+          420.0,
+          24.0,
+          24.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-8",
+         "maxclass": "comment",
+         "text": "webSlider3",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          337.0,
+          446.0,
+          90.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-9",
+         "maxclass": "comment",
+         "text": "webEvent3",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          455.5,
+          446.0,
+          90.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-10",
+         "maxclass": "comment",
+         "text": "Someone sends push all webSlider3 64. The outlet gives /control/webSlider3 64, and route passes on the 64.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          660.0,
+          380.0,
+          300.0,
+          48.0
+         ],
+         "linecount": 3
+        }
+       },
+       {
+        "box": {
+         "id": "obj-11",
+         "maxclass": "newobj",
+         "text": "print Server",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "patching_rect": [
+          50.0,
+          380.0,
+          82,
+          22.0
+         ],
+         "outlettype": [
+          ""
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-12",
+         "maxclass": "comment",
+         "text": "The left outlet has the same messages the usual way: webSlider3 64.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          50.0,
+          410.0,
+          250.0,
+          34.0
+         ],
+         "linecount": 2
+        }
+       },
+       {
+        "box": {
+         "id": "obj-13",
+         "maxclass": "comment",
+         "text": "Filter works on the right outlet: only the names you type come out.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          24.0,
+          490.0,
+          860.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-14",
+         "maxclass": "comment",
+         "text": "With 'Plain addresses' on, controls come as /webSlider3 instead of /control/webSlider3. Events always start with /event/.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          24.0,
+          515.0,
+          860.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-15",
+         "maxclass": "comment",
+         "text": "Your own messages do not come out here, only what other people send you.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          24.0,
+          540.0,
+          860.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-16",
+         "maxclass": "comment",
+         "text": "To try it, connect the CH-Client on the Basic tab, then use webSlider3 and webEvent3 on the Web Interface at https://server.collab-hub.io.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          24.0,
+          565.0,
+          860.0,
+          20.0
+         ]
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "obj-4",
+          1
+         ],
+         "destination": [
+          "obj-5",
+          0
+         ],
+         "midpoints": [
+          620.5,
+          350.0,
+          349.5,
+          350.0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-5",
+          0
+         ],
+         "destination": [
+          "obj-6",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-5",
+          1
+         ],
+         "destination": [
+          "obj-7",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-4",
+          0
+         ],
+         "destination": [
+          "obj-11",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "box": {
+     "id": "obj-3",
+     "maxclass": "newobj",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      187.0,
+      10.0,
+      80.0,
+      22.0
+     ],
      "text": "p Settings",
      "patcher": {
       "fileversion": 1,
@@ -1144,13 +1525,14 @@
          ],
          "viewvisibility": 1,
          "numinlets": 1,
-         "numoutlets": 1,
+         "numoutlets": 2,
          "outlettype": [
+          "",
           ""
          ],
          "patching_rect": [
           50.0,
-          466.0,
+          488.0,
           580.0,
           169.0
          ]
@@ -1168,7 +1550,7 @@
          ],
          "patching_rect": [
           50.0,
-          150.0,
+          142.0,
           114,
           22.0
          ]
@@ -1183,7 +1565,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          151.0,
+          143.0,
           560.0,
           20.0
          ]
@@ -1201,7 +1583,7 @@
          ],
          "patching_rect": [
           50.0,
-          180.0,
+          172.0,
           113,
           22.0
          ]
@@ -1216,7 +1598,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          181.0,
+          173.0,
           560.0,
           20.0
          ]
@@ -1234,7 +1616,7 @@
          "parameter_enable": 0,
          "patching_rect": [
           14.0,
-          209.0,
+          201.0,
           24.0,
           24.0
          ]
@@ -1252,7 +1634,7 @@
          ],
          "patching_rect": [
           50.0,
-          210.0,
+          202.0,
           103,
           22.0
          ]
@@ -1267,7 +1649,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          211.0,
+          203.0,
           560.0,
           20.0
          ]
@@ -1285,7 +1667,7 @@
          "parameter_enable": 0,
          "patching_rect": [
           14.0,
-          239.0,
+          231.0,
           24.0,
           24.0
          ]
@@ -1303,7 +1685,7 @@
          ],
          "patching_rect": [
           50.0,
-          240.0,
+          232.0,
           81,
           22.0
          ]
@@ -1318,7 +1700,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          241.0,
+          233.0,
           560.0,
           20.0
          ]
@@ -1336,7 +1718,7 @@
          ],
          "patching_rect": [
           50.0,
-          270.0,
+          262.0,
           177,
           22.0
          ]
@@ -1351,7 +1733,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          271.0,
+          263.0,
           560.0,
           20.0
          ]
@@ -1369,7 +1751,7 @@
          "parameter_enable": 0,
          "patching_rect": [
           14.0,
-          299.0,
+          291.0,
           24.0,
           24.0
          ]
@@ -1387,7 +1769,7 @@
          ],
          "patching_rect": [
           50.0,
-          300.0,
+          292.0,
           77,
           22.0
          ]
@@ -1402,7 +1784,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          301.0,
+          293.0,
           560.0,
           20.0
          ]
@@ -1420,7 +1802,7 @@
          "parameter_enable": 0,
          "patching_rect": [
           14.0,
-          329.0,
+          321.0,
           24.0,
           24.0
          ]
@@ -1438,7 +1820,7 @@
          ],
          "patching_rect": [
           50.0,
-          330.0,
+          322.0,
           80,
           22.0
          ]
@@ -1453,7 +1835,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          331.0,
+          323.0,
           560.0,
           20.0
          ]
@@ -1471,7 +1853,7 @@
          ],
          "patching_rect": [
           50.0,
-          360.0,
+          352.0,
           106,
           22.0
          ]
@@ -1486,7 +1868,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          361.0,
+          353.0,
           560.0,
           20.0
          ]
@@ -1504,7 +1886,7 @@
          "parameter_enable": 0,
          "patching_rect": [
           14.0,
-          389.0,
+          381.0,
           24.0,
           24.0
          ]
@@ -1522,7 +1904,7 @@
          ],
          "patching_rect": [
           50.0,
-          390.0,
+          382.0,
           83,
           22.0
          ]
@@ -1537,7 +1919,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          391.0,
+          383.0,
           560.0,
           20.0
          ]
@@ -1555,7 +1937,7 @@
          ],
          "patching_rect": [
           50.0,
-          420.0,
+          412.0,
           84,
           22.0
          ]
@@ -1570,7 +1952,7 @@
          "numoutlets": 0,
          "patching_rect": [
           250.0,
-          421.0,
+          413.0,
           560.0,
           20.0
          ]
@@ -1579,13 +1961,64 @@
        {
         "box": {
          "id": "obj-30",
+         "maxclass": "toggle",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          "int"
+         ],
+         "parameter_enable": 0,
+         "patching_rect": [
+          14.0,
+          441.0,
+          24.0,
+          24.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-31",
+         "maxclass": "message",
+         "text": "osc outlet $1",
+         "numinlets": 2,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          50.0,
+          442.0,
+          84,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-32",
+         "maxclass": "comment",
+         "text": "The right outlet: 0 turns it off, 1 turns it on. It is on at first and has no button.",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          250.0,
+          443.0,
+          560.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "obj-33",
          "maxclass": "comment",
          "text": "To keep your settings, connect a message like this one to the module's inlet:",
          "numinlets": 1,
          "numoutlets": 0,
          "patching_rect": [
           10.0,
-          655.0,
+          668.0,
           620.0,
           20.0
          ]
@@ -1593,14 +2026,14 @@
        },
        {
         "box": {
-         "id": "obj-31",
+         "id": "obj-34",
          "maxclass": "newobj",
          "text": "loadbang",
          "numinlets": 1,
          "numoutlets": 1,
          "patching_rect": [
           50.0,
-          683.0,
+          696.0,
           69,
           22.0
          ],
@@ -1611,7 +2044,7 @@
        },
        {
         "box": {
-         "id": "obj-32",
+         "id": "obj-35",
          "maxclass": "message",
          "text": "osc host 192.168.1.20, osc outPort 9000, osc names go synth/*, osc filter 1, osc incoming 1",
          "numinlets": 2,
@@ -1621,7 +2054,7 @@
          ],
          "patching_rect": [
           50.0,
-          715.0,
+          728.0,
           501,
           22.0
          ]
@@ -1629,14 +2062,14 @@
        },
        {
         "box": {
-         "id": "obj-33",
+         "id": "obj-36",
          "maxclass": "comment",
          "text": "Anything that does not start with osc goes to the server, such as push all slider1 0.5. For two programs, use two CH-OSC modules.",
          "numinlets": 1,
          "numoutlets": 0,
          "patching_rect": [
           10.0,
-          751.0,
+          764.0,
           900.0,
           20.0
          ]
@@ -1656,13 +2089,13 @@
          ],
          "midpoints": [
           59.5,
-          175.0,
+          167.0,
           44.0,
-          175.0,
+          167.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1678,13 +2111,13 @@
          ],
          "midpoints": [
           59.5,
-          205.0,
+          197.0,
           44.0,
-          205.0,
+          197.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1700,13 +2133,13 @@
          ],
          "midpoints": [
           59.5,
-          235.0,
+          227.0,
           44.0,
-          235.0,
+          227.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1734,13 +2167,13 @@
          ],
          "midpoints": [
           59.5,
-          265.0,
+          257.0,
           44.0,
-          265.0,
+          257.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1768,13 +2201,13 @@
          ],
          "midpoints": [
           59.5,
-          295.0,
+          287.0,
           44.0,
-          295.0,
+          287.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1790,13 +2223,13 @@
          ],
          "midpoints": [
           59.5,
-          325.0,
+          317.0,
           44.0,
-          325.0,
+          317.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1824,13 +2257,13 @@
          ],
          "midpoints": [
           59.5,
-          355.0,
+          347.0,
           44.0,
-          355.0,
+          347.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1858,13 +2291,13 @@
          ],
          "midpoints": [
           59.5,
-          385.0,
+          377.0,
           44.0,
-          385.0,
+          377.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1880,13 +2313,13 @@
          ],
          "midpoints": [
           59.5,
-          415.0,
+          407.0,
           44.0,
-          415.0,
+          407.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1914,13 +2347,13 @@
          ],
          "midpoints": [
           59.5,
-          445.0,
+          437.0,
           44.0,
-          445.0,
+          437.0,
           44.0,
-          459.0,
+          481.0,
           59.5,
-          459.0
+          481.0
          ]
         }
        },
@@ -1931,7 +2364,41 @@
           0
          ],
          "destination": [
-          "obj-32",
+          "obj-4",
+          0
+         ],
+         "midpoints": [
+          59.5,
+          467.0,
+          44.0,
+          467.0,
+          44.0,
+          481.0,
+          59.5,
+          481.0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-30",
+          0
+         ],
+         "destination": [
+          "obj-31",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-34",
+          0
+         ],
+         "destination": [
+          "obj-35",
           0
          ]
         }
@@ -1942,12 +2409,12 @@
    },
    {
     "box": {
-     "id": "obj-3",
+     "id": "obj-4",
      "maxclass": "newobj",
      "numinlets": 0,
      "numoutlets": 0,
      "patching_rect": [
-      187.0,
+      277.0,
       10.0,
       80.0,
       22.0
@@ -2431,7 +2898,7 @@
    },
    {
     "box": {
-     "id": "obj-4",
+     "id": "obj-5",
      "maxclass": "newobj",
      "numinlets": 0,
      "numoutlets": 0,
@@ -2460,7 +2927,7 @@
       "lines": []
      },
      "patching_rect": [
-      300.0,
+      400.0,
       10.0,
       34.0,
       22.0
@@ -2470,12 +2937,12 @@
    },
    {
     "box": {
-     "id": "obj-5",
+     "id": "obj-6",
      "maxclass": "newobj",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      300.0,
+      400.0,
       50.0,
       54.0,
       22.0

@@ -593,7 +593,8 @@ const osc = createOsc({
     else if (type === "event") sendEvent({ mode: "push", target, header });
     else sendControl({ mode: "push", target, header, values });
   },
-  show: (id, what, text) => max.outlet("oscState", id, what, text),
+  show: (id, what, ...values) =>
+    max.outlet("oscState", id, what, ...values),
   log: (text) => maxErrorHandler(text),
 });
 

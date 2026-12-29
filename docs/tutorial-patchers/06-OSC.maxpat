@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    62.0,
-   1070.0,
+   1290.0,
    760.0
   ],
   "gridsize": [
@@ -155,8 +155,9 @@
      ],
      "viewvisibility": 1,
      "numinlets": 1,
-     "numoutlets": 1,
+     "numoutlets": 2,
      "outlettype": [
+      "",
       ""
      ],
      "patching_rect": [
@@ -231,7 +232,7 @@
      "patching_rect": [
       360.0,
       301.0,
-      580.0,
+      560.0,
       34.0
      ],
      "linecount": 2
@@ -285,7 +286,7 @@
      "patching_rect": [
       53.5,
       362.0,
-      255.0,
+      217.0,
       21.0
      ],
      "fontsize": 13.0,
@@ -302,7 +303,7 @@
      "patching_rect": [
       27.5,
       390.0,
-      280.0,
+      242.0,
       61.0
      ],
      "linecount": 4
@@ -388,11 +389,11 @@
      "numoutlets": 0,
      "patching_rect": [
       27.5,
-      622.0,
-      280.0,
-      34.0
+      614.0,
+      242.0,
+      48.0
      ],
-     "linecount": 2
+     "linecount": 3
     }
    },
    {
@@ -436,7 +437,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      342.5,
+      299.5,
       362.0,
       300.0,
       21.0
@@ -453,9 +454,9 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      342.5,
+      299.5,
       390.0,
-      370.0,
+      360.0,
       48.0
      ],
      "linecount": 3
@@ -469,7 +470,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      346.5,
+      303.5,
       456.0,
       115,
       22.0
@@ -487,7 +488,7 @@
      "numinlets": 4,
      "numoutlets": 4,
      "patching_rect": [
-      346.5,
+      303.5,
       494.0,
       333,
       22.0
@@ -508,7 +509,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      561.5,
+      518.5,
       456.0,
       87,
       22.0
@@ -530,7 +531,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      346.5,
+      303.5,
       536.0,
       60.0,
       22.0
@@ -549,7 +550,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      452.8333333333333,
+      409.8333333333333,
       536.0,
       60.0,
       22.0
@@ -567,7 +568,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      559.1666666666666,
+      516.1666666666666,
       534.0,
       24.0,
       24.0
@@ -582,7 +583,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      343.5,
+      300.5,
       560.0,
       90.0,
       20.0
@@ -597,7 +598,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      449.8333333333333,
+      406.8333333333333,
       560.0,
       90.0,
       20.0
@@ -612,7 +613,7 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      556.1666666666666,
+      513.1666666666666,
       560.0,
       90.0,
       20.0
@@ -642,7 +643,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      342.5,
+      299.5,
       592.0,
       20.0,
       20.0
@@ -665,9 +666,9 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      368.5,
+      325.5,
       593.0,
-      344.0,
+      334.0,
       34.0
      ],
      "linecount": 2
@@ -684,7 +685,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      370.5,
+      327.5,
       634.0,
       24.0,
       24.0
@@ -703,7 +704,7 @@
       ""
      ],
      "patching_rect": [
-      404.5,
+      361.5,
       629.0,
       288.0,
       35.0
@@ -733,7 +734,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      342.5,
+      299.5,
       678.0,
       20.0,
       20.0
@@ -756,9 +757,9 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      368.5,
+      325.5,
       679.0,
-      344.0,
+      334.0,
       34.0
      ],
      "linecount": 2
@@ -787,7 +788,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      747.5,
+      689.5,
       362.0,
       20.0,
       20.0
@@ -806,13 +807,13 @@
     "box": {
      "id": "obj-41",
      "maxclass": "comment",
-     "text": "From OSC to Collab-Hub",
+     "text": "OSC inside Max",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      773.5,
+      715.5,
       362.0,
-      255.0,
+      150.0,
       21.0
      ],
      "fontsize": 13.0,
@@ -823,13 +824,13 @@
     "box": {
      "id": "obj-42",
      "maxclass": "comment",
-     "text": "Turn on 'OSC out to CH' in CH-OSC. These objects stand in for TouchOSC or any other program that sends OSC. Look for the messages on the Web Interface.",
+     "text": "The right outlet of CH-OSC has everything you receive as OSC, without a port. 'Incoming as OSC' can stay off. Use webSlider3 and webEvent3 on the Web Interface again.",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      747.5,
+      689.5,
       390.0,
-      280.0,
+      260.0,
       61.0
      ],
      "linecount": 4
@@ -839,11 +840,200 @@
     "box": {
      "id": "obj-43",
      "maxclass": "newobj",
+     "text": "route /control/webSlider3 /event/webEvent3",
+     "numinlets": 3,
+     "numoutlets": 3,
+     "patching_rect": [
+      693.5,
+      480.0,
+      251,
+      22.0
+     ],
+     "outlettype": [
+      "",
+      "",
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-44",
+     "maxclass": "flonum",
+     "numinlets": 1,
+     "numoutlets": 2,
+     "outlettype": [
+      "",
+      "bang"
+     ],
+     "parameter_enable": 0,
+     "patching_rect": [
+      693.5,
+      522.0,
+      60.0,
+      22.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-45",
+     "maxclass": "button",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      "bang"
+     ],
+     "parameter_enable": 0,
+     "patching_rect": [
+      812.0,
+      520.0,
+      24.0,
+      24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-46",
+     "maxclass": "comment",
+     "text": "webSlider3",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      690.5,
+      546.0,
+      90.0,
+      20.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-47",
+     "maxclass": "comment",
+     "text": "webEvent3",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      809.0,
+      546.0,
+      90.0,
+      20.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-48",
+     "maxclass": "comment",
+     "text": "The filter from step 3 works here too: turn it off to see webEvent3. With 'Plain addresses' on, the control comes as /webSlider3.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      689.5,
+      590.0,
+      260.0,
+      48.0
+     ],
+     "linecount": 3
+    }
+   },
+   {
+    "box": {
+     "id": "obj-49",
+     "maxclass": "comment",
+     "text": "Your own messages do not come out here.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      689.5,
+      652.0,
+      260.0,
+      20.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-51",
+     "bgcolor": [
+      1.0,
+      0.788235,
+      0.470588,
+      1.0
+     ],
+     "fontname": "Arial Bold",
+     "hint": "",
+     "ignoreclick": 1,
+     "legacytextcolor": 1,
+     "maxclass": "textbutton",
+     "numinlets": 1,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      "int"
+     ],
+     "parameter_enable": 0,
+     "patching_rect": [
+      979.5,
+      362.0,
+      20.0,
+      20.0
+     ],
+     "rounded": 60.0,
+     "text": "5",
+     "textcolor": [
+      0.34902,
+      0.34902,
+      0.34902,
+      1.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-52",
+     "maxclass": "comment",
+     "text": "From OSC to Collab-Hub",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      1005.5,
+      362.0,
+      217.0,
+      21.0
+     ],
+     "fontsize": 13.0,
+     "fontface": 1
+    }
+   },
+   {
+    "box": {
+     "id": "obj-53",
+     "maxclass": "comment",
+     "text": "Turn on 'OSC out to CH' in CH-OSC. These objects stand in for TouchOSC or any other program that sends OSC. Look for the messages on the Web Interface.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      979.5,
+      390.0,
+      242.0,
+      61.0
+     ],
+     "linecount": 4
+    }
+   },
+   {
+    "box": {
+     "id": "obj-54",
+     "maxclass": "newobj",
      "text": "udpsend 127.0.0.1 57120",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      751.5,
+      983.5,
       584.0,
       156,
       22.0
@@ -852,13 +1042,13 @@
    },
    {
     "box": {
-     "id": "obj-44",
+     "id": "obj-55",
      "maxclass": "newobj",
      "text": "udpsend 127.0.0.1 57120",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      751.5,
+      983.5,
       698.0,
       156,
       22.0
@@ -867,7 +1057,7 @@
    },
    {
     "box": {
-     "id": "obj-45",
+     "id": "obj-56",
      "maxclass": "slider",
      "numinlets": 1,
      "numoutlets": 1,
@@ -876,7 +1066,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      751.5,
+      983.5,
       480.0,
       200.0,
       20.0
@@ -886,7 +1076,7 @@
    },
    {
     "box": {
-     "id": "obj-46",
+     "id": "obj-57",
      "maxclass": "number",
      "numinlets": 1,
      "numoutlets": 2,
@@ -896,7 +1086,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      751.5,
+      983.5,
       514.0,
       50.0,
       22.0
@@ -905,7 +1095,7 @@
    },
    {
     "box": {
-     "id": "obj-47",
+     "id": "obj-58",
      "maxclass": "message",
      "text": "/control/oscSlider $1",
      "numinlets": 2,
@@ -914,7 +1104,7 @@
       ""
      ],
      "patching_rect": [
-      751.5,
+      983.5,
       550.0,
       125,
       22.0
@@ -923,23 +1113,23 @@
    },
    {
     "box": {
-     "id": "obj-48",
+     "id": "obj-59",
      "maxclass": "comment",
      "text": "A touch controller often sends addresses such as /1/fader1. That becomes the control 1/fader1.",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      747.5,
-      622.0,
-      280.0,
-      34.0
+      979.5,
+      614.0,
+      242.0,
+      48.0
      ],
-     "linecount": 2
+     "linecount": 3
     }
    },
    {
     "box": {
-     "id": "obj-49",
+     "id": "obj-60",
      "maxclass": "message",
      "text": "/1/fader1 0.5",
      "numinlets": 2,
@@ -948,7 +1138,7 @@
       ""
      ],
      "patching_rect": [
-      751.5,
+      983.5,
       664.0,
       83,
       22.0
@@ -957,7 +1147,7 @@
    },
    {
     "box": {
-     "id": "obj-50",
+     "id": "obj-61",
      "maxclass": "message",
      "text": "/event/go",
      "numinlets": 2,
@@ -966,7 +1156,7 @@
       ""
      ],
      "patching_rect": [
-      861.5,
+      1093.5,
       664.0,
       65,
       22.0
@@ -975,7 +1165,7 @@
    },
    {
     "box": {
-     "id": "obj-51",
+     "id": "obj-62",
      "maxclass": "comment",
      "text": "Port 57121 can have only one listener on a computer. Close other patches with udpreceive 57121 while you use this one.",
      "numinlets": 1,
@@ -1013,7 +1203,7 @@
      "patching_rect": [
       17.5,
       352.0,
-      300.0,
+      262.0,
       380.0
      ],
      "proportion": 0.5
@@ -1042,9 +1232,9 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      332.5,
+      289.5,
       352.0,
-      390.0,
+      380.0,
       380.0
      ],
      "proportion": 0.5
@@ -1073,9 +1263,40 @@
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
-      737.5,
+      679.5,
       352.0,
-      300.0,
+      280.0,
+      380.0
+     ],
+     "proportion": 0.5
+    }
+   },
+   {
+    "box": {
+     "id": "obj-50",
+     "maxclass": "panel",
+     "angle": 270.0,
+     "background": 1,
+     "bgcolor": [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+     ],
+     "border": 1,
+     "bordercolor": [
+      0.2,
+      0.2,
+      0.2,
+      1.0
+     ],
+     "mode": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      969.5,
+      352.0,
+      262.0,
       380.0
      ],
      "proportion": 0.5
@@ -1166,13 +1387,13 @@
       0
      ],
      "midpoints": [
-      356.0,
+      313.0,
       486.0,
-      546.5,
+      503.5,
       486.0,
-      546.5,
+      503.5,
       449.0,
-      571.0,
+      528.0,
       449.0
      ]
     }
@@ -1228,43 +1449,29 @@
    {
     "patchline": {
      "source": [
-      "obj-45",
-      0
-     ],
-     "destination": [
-      "obj-46",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-46",
-      0
-     ],
-     "destination": [
-      "obj-47",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-47",
-      0
+      "obj-6",
+      1
      ],
      "destination": [
       "obj-43",
       0
+     ],
+     "midpoints": [
+      930.5,
+      344.0,
+      684.5,
+      344.0,
+      684.5,
+      470.0,
+      703.0,
+      470.0
      ]
     }
    },
    {
     "patchline": {
      "source": [
-      "obj-49",
+      "obj-43",
       0
      ],
      "destination": [
@@ -1276,11 +1483,71 @@
    {
     "patchline": {
      "source": [
-      "obj-50",
+      "obj-43",
+      1
+     ],
+     "destination": [
+      "obj-45",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-56",
       0
      ],
      "destination": [
-      "obj-44",
+      "obj-57",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-57",
+      0
+     ],
+     "destination": [
+      "obj-58",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-58",
+      0
+     ],
+     "destination": [
+      "obj-54",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-60",
+      0
+     ],
+     "destination": [
+      "obj-55",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-61",
+      0
+     ],
+     "destination": [
+      "obj-55",
       0
      ]
     }

@@ -205,6 +205,7 @@ const isPort = (value) =>
 const isName = (value) => String(value).trim() !== "";
 
 const SETTINGS = {
+  outlet: { start: 1, valid: isSwitch }, // from the hub to the right outlet
   incoming: { start: 0, valid: isSwitch }, // from the hub to OSC
   mine: { start: 0, valid: isSwitch }, // what this patch sends, to OSC
   filter: { start: 0, valid: isSwitch }, // incoming: only these names
@@ -217,8 +218,8 @@ const SETTINGS = {
   target: { start: "all", valid: isName },
 };
 
-// push(type, target, header, values) sends to the hub. show(id, what, text)
-// shows something on a module.
+// push(type, target, header, values) sends to the hub. show(id, what, ...values)
+// shows something on a module, or sends it out of its right outlet.
 module.exports = ({ push, show, log }) => {
   const modules = new Map();
   const skipped = new Set();
@@ -284,16 +285,34 @@ module.exports = ({ push, show, log }) => {
     return sender;
   };
 
+  const toAddress = (one, type, header) => {
+    const address = addressOf(type, header, one.plain === 1);
+    if (!address && skipped.size < 1000 && !skipped.has(header)) {
+      skipped.add(header);
+      log(`CH-OSC skips ${header}: OSC doesn't allow that name.`);
+    }
+    return address;
+  };
+
+  // The right outlet: the same message inside Max, without a port.
+  const toOutlet = (one, type, header, values) => {
+    const address = toAddress(one, type, header);
+    if (!address) return;
+    const items = values.map((value) =>
+      typeof value === "number" || typeof value === "string"
+        ? value
+        : typeof value === "boolean"
+          ? +value
+          : JSON.stringify(value),
+    );
+    show(one.id, "osc", address, ...items);
+    showLast(one, "lastOut", address, values);
+  };
+
   const send = (one, type, header, values) => {
     if (!one.address) return;
-    const address = addressOf(type, header, one.plain === 1);
-    if (!address) {
-      if (skipped.size < 1000 && !skipped.has(header)) {
-        skipped.add(header);
-        log(`CH-OSC skips ${header}: OSC doesn't allow that name.`);
-      }
-      return;
-    }
+    const address = toAddress(one, type, header);
+    if (!address) return;
     recent.push({ key: keyOf(type, header, values), time: Date.now() });
     forgetOld();
     const packet = encode(address, values);
@@ -415,18 +434,21 @@ module.exports = ({ push, show, log }) => {
       });
     }
     one.address = wanted && !own ? one.resolved : "";
+    const receives = one.incoming === 1 || one.outlet === 1;
+    const filtered = receives && one.filter === 1 ? ", filtered" : "";
     state(
       one,
       "outStatus",
-      !wanted
-        ? "Off"
-        : own
-          ? `CH-OSC itself listens on port ${one.outPort}. Choose another.`
-          : one.incoming === 1 && one.filter === 1 && one.names.length === 0
-            ? "The filter has no names yet, so nothing passes"
+      wanted && own
+        ? `CH-OSC itself listens on port ${one.outPort}. Choose another.`
+        : filtered && one.names.length === 0
+          ? "The filter has no names yet, so nothing passes"
+          : !wanted
+            ? one.outlet === 1
+              ? `OSC from right outlet, no port${filtered}`
+              : "Off"
             : one.resolved
-              ? `Sending to ${one.host} port ${one.outPort}` +
-                (one.incoming === 1 && one.filter === 1 ? ", filtered" : "")
+              ? `Sending to ${one.host} port ${one.outPort}${filtered}`
               : one.lookedUp
                 ? `Can't find ${one.host}`
                 : `Looking for ${one.host}`,
@@ -529,9 +551,11 @@ module.exports = ({ push, show, log }) => {
       if (isOwn || modules.size === 0) return;
       const name = String(header);
       every((one) => {
-        if (one.incoming !== 1) return;
+        if (one.incoming !== 1 && one.outlet !== 1) return;
         if (one.filter === 1 && !one.matches(name)) return;
-        send(one, type, name, toValues(values));
+        const list = toValues(values);
+        if (one.outlet === 1) toOutlet(one, type, name, list);
+        if (one.incoming === 1) send(one, type, name, list);
       });
     },
 

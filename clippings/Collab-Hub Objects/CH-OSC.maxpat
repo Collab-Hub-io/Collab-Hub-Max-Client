@@ -29,12 +29,13 @@
 					"maxclass": "bpatcher",
 					"name": "ch.osc.maxpat",
 					"numinlets": 1,
-					"numoutlets": 1,
+					"numoutlets": 2,
 					"offset": [
 						0.0,
 						0.0
 					],
 					"outlettype": [
+						"",
 						""
 					],
 					"patching_rect": [
