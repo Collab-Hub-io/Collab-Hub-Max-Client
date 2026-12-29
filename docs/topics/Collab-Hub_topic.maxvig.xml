@@ -28,6 +28,8 @@ written to work with Max, PD, Arduino, Web, JS libraries, and more. These module
     <li>
       <openfilelink filename="ch.rooms.maxhelp">CH-Rooms</openfilelink> - Create, Join, and Leave Rooms on the server.</li>
     <li>
+      <openfilelink filename="ch.osc.maxhelp">CH-OSC</openfilelink> - Connect programs that speak OSC.</li>
+    <li>
       <openfilelink filename="ch.client-testing.maxhelp">CH-ClientTesting</openfilelink> - Connect to the Collab-Hub Server, with messages for debugging.</li>
     <li>
       <openfilelink filename="ch.timer.maxhelp">CH-Timer</openfilelink> - Share a timer with other users.</li>
@@ -59,6 +61,8 @@ written to work with Max, PD, Arduino, Web, JS libraries, and more. These module
       <link type="tutorial" module="max" name="04-Rooms">Tutorial 04</link>: Rooms</li>
     <li>
       <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 05</link>: Push and Publish</li>
+    <li>
+      <link type="tutorial" module="max" name="06-OSC">Tutorial 06</link>: OSC</li>
   </ul>
 
   <h2>Concepts</h2>

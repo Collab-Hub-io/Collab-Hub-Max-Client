@@ -55,6 +55,7 @@
       "ch.controls.maxhelp",
       "ch.events.maxhelp",
       "ch.rooms.maxhelp",
+      "ch.osc.maxhelp",
       "ch.chat.maxhelp"
     ],
     "media": [

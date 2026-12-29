@@ -385,7 +385,7 @@ Users can initialize some settings at the time of connection by changing entries
   - An event sent while the connection is lost is no longer delivered late. The Max Console says which event was not sent.
   - CH-Client asks the hub only for the lists it uses. You can turn off more of them with the `lists` message or in `config.json`.
   - CH-Rooms, CH-Controls and CH-Events have an **Available** button that turns their list of available rooms, controls or events on or off.
-  - New module: CH-OSC, which connects OSC programs to Collab-Hub without a separate bridge.
+  - New module: CH-OSC, which connects OSC programs to Collab-Hub without a separate bridge. It has a help page and a tutorial (Tutorial 06).
   - The Connect button says "Reconnecting" while CH-Client looks for its server again after a lost connection.
   - A client that starts before its server logs in as soon as the server answers.
   - The server window accepts addresses with a port, IP addresses and any domain.

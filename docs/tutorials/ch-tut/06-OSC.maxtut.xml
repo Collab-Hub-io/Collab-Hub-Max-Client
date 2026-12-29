@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_tut.xsl" type="text/xsl"?>
+
+<chapter name="06: OSC">
+  <setdocpatch name="06-OSC" patch="06-OSC.maxpat"/>
+
+  <previous name="05-Push and Publish">Push and Publish</previous>
+
+  <parent name="00-ch-index">Collab-Hub Tutorials</parent>
+  <indexinfo category="Basics" title="Hello">Connecting OSC programs</indexinfo>
+
+  <metadatalist>
+    <metadata name="author">Nick Hwang</metadata>
+    <metadata name="tag">Collab-Hub</metadata>
+    <metadata name="tag">OSC</metadata>
+  </metadatalist>
+
+  <h1>OSC</h1>
+
+  <p>Many creative programs send and receive OSC (Open Sound Control), such as TouchOSC, TouchDesigner and SuperCollider. The <o>CH-OSC</o> module connects them to Collab-Hub: what they send can reach your collaborators, and your collaborators' controls and events can reach them.</p>
+
+  <techdetail><p>While following along, the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a> acts as another user. In this tutorial it plays your collaborator.</p></techdetail>
+
+  <h2>Before you start</h2>
+  <p>In the tutorial patch, press <m>Connect</m> on the <o>CH-Client</o> module. CH-OSC has no connection of its own. It uses the one CH-Client makes, with your username, your space and your rooms. Nothing goes through CH-OSC until you turn on a button.</p>
+
+  <illustration><img src="images/06-CH-OSC.png" width="70%"/>
+The CH-OSC module with all three directions turned on.</illustration>
+
+  <p>The left side of CH-OSC sends to your OSC program. The right side listens to it. The two lines at the bottom of each side show whether it is running, and its latest message.</p>
+
+  <p>You don't need another program for this tutorial. In the patch, <o>udpreceive</o> stands in for a program that listens for OSC, and <o>udpsend</o> for one that sends it.</p>
+
+  <h2>1. Send your own messages as OSC</h2>
+  <p>Turn on <m>My messages as OSC</m>, then move the slider on the left of the patch. It sends the control you know from <link type="tutorial" module="max" name="02-Sending Data">Tutorial 02</link>:</p>
+  <code>push all slider1 64</code>
+  <p>Your collaborators receive it as usual. Your OSC program gets a copy, with an address made from the header:</p>
+  <code>/control/slider1 64.</code>
+  <p>Now click <m>push all go</m>. It is an event, so it has no value, and it arrives as <b>/event/go</b> in the Max Console.</p>
+
+  <h2>2. Send what you receive as OSC</h2>
+  <p>Turn on <m>Incoming as OSC</m>. On the Web Interface, move <b>control webSlider3</b> and click <b>event webEvent3</b>. Both are pushed to everyone, so you receive them, and your OSC program gets <b>/control/webSlider3</b> and <b>/event/webEvent3</b>.</p>
+  <techdetail><p>Published controls and events reach your OSC program after you observe them. See <link type="tutorial" module="max" name="05-Push and Publish">Tutorial 05</link>.</p></techdetail>
+
+  <h2>3. Choose what passes</h2>
+  <p>In a large group you may want only a few controls to reach your OSC program. Click <m>Names: click to type them</m>, type <b>webSlider3</b>, and turn on <m>Filter</m>. Try the Web Interface again: webSlider3 still arrives, and webEvent3 doesn't.</p>
+  <p>Type several names with spaces between them. A star stands for anything, so <b>synth/*</b> is every name that starts with synth/. The filter works on what you receive, not on your own messages.</p>
+
+  <h2>4. Send OSC to Collab-Hub</h2>
+  <p>Turn on <m>OSC out to CH</m>. CH-OSC now listens on port 57120. Move the slider on the right of the patch. It sends OSC to that port, and CH-OSC pushes the control <b>oscSlider</b> to everyone. Look for it on the Web Interface.</p>
+  <p>The address decides what the message becomes:</p>
+  <ul>
+    <li><b>/control/oscSlider 64</b> is the control oscSlider</li>
+    <li><b>/event/go</b> is the event go</li>
+    <li><b>/1/fader1 0.5</b> is the control 1/fader1. Touch controllers often send addresses like this one. Without a value, it would be an event.</li>
+    <li><b>/strings/control/bow 1</b> is the control bow, for the room or the person called strings only</li>
+  </ul>
+  <p>Messages without a room or a person in their address go to the target next to <m>Send to</m>, on the right side of the module. Click it to type a room or a username instead of <b>all</b>.</p>
+
+  <h2>Connect a real OSC program</h2>
+  <p>OSC needs two things: the computer to send to, and the port that the program there listens on.</p>
+  <ul>
+    <li><b>From Collab-Hub to your program:</b> on the left side of CH-OSC, set <m>Send to</m> to the computer your program runs on, and <m>port</m> to the port it listens on. <b>127.0.0.1</b> means this computer.</li>
+    <li><b>From your program to Collab-Hub:</b> let your program send to the IP address of the computer that runs Max, at the port on the right side of CH-OSC, 57120 at first. If it runs on the same computer, use 127.0.0.1.</li>
+  </ul>
+  <p>A phone, tablet or other computer has to be on the same network as the computer that runs Max.</p>
+  <techdetail><p>Turn on <m>Plain addresses</m> for a touch controller. The control 1/fader1 then goes out as <b>/1/fader1</b> instead of <b>/control/1/fader1</b>, so the fader on the screen can follow.</p></techdetail>
+  <techdetail><p>A port can have only one listener on a computer. SuperCollider listens on 57120 itself, so choose another port for <m>OSC out to CH</m>, such as 57130, if both run on one computer. If the port is taken, the module says so.</p></techdetail>
+
+  <h2>Keep your settings</h2>
+  <p>The settings last until the module closes. To have them back each time, send them to the inlet of CH-OSC when your patch opens, from a <o>loadbang</o> and a <o>message</o> box:</p>
+  <code>osc host 192.168.1.20, osc outPort 9000, osc incoming 1</code>
+  <p>The <b>Settings</b> tab of the <openfilelink filename="ch.osc.maxhelp">CH-OSC help</openfilelink> has a message for every setting.</p>
+
+  <techdetail><p>The objects that send and print OSC in this tutorial are also included as a 'clipping': in <i>Edit Mode</i>, ctrl + click anywhere, and look under 'Paste From' for <b>OSC send and receive</b>.</p></techdetail>
+
+  <techdetail><p>Further Questions? Feel free to email us at info@collab-hub.io. Or visit our Discord at <a href="https://discord.com/invite/NANZf5RuRV">https://discord.com/invite/NANZf5RuRV</a>.</p></techdetail>
+
+  <summary><h2>Summary</h2>CH-OSC passes controls and events between Collab-Hub and OSC programs. <b>My messages as OSC</b> and <b>Incoming as OSC</b> send to your program, <b>Filter</b> limits what you receive to the names you type, and <b>OSC out to CH</b> listens to your program.</summary>
+
+</chapter>

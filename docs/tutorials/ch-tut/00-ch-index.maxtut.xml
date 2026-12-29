@@ -21,6 +21,7 @@ Other clients for Collab-Hub can be found at <a href="https://www.collab-hub.io"
 <li>sending and receiving data</li>
 <li>observing data</li>
 <li>creating and managing rooms</li>
+<li>connecting programs that use OSC</li>
 </ul>
 
 <techdetail><p>While following along, the <a href="https://server.collab-hub.io">Collab-Hub Web Interface</a> will help you understand your interaction with Collab-Hub. The Web Interface is acting as another user/client on the server, which can do all the same things the Max modules can do: send and receive data, change username, join and leave rooms, observe to published data, and send/receive chat. </p></techdetail>
@@ -34,6 +35,7 @@ Other clients for Collab-Hub can be found at <a href="https://www.collab-hub.io"
 <li><link type="tutorial" module="max" name="03-Receiving Data">Tutorial 03</link>: Receiving Data</li>
 <li><link type="tutorial" module="max" name="04-Rooms">Tutorial 04</link>: Rooms</li>
 <li><link type="tutorial" module="max" name="05-Push and Publish">Tutorial 05</link>: Push and Publish</li>
+<li><link type="tutorial" module="max" name="06-OSC">Tutorial 06</link>: OSC</li>
 
 </ul>
 </chapter>

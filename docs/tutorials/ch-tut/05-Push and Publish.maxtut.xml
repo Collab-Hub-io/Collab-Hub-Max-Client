@@ -7,6 +7,7 @@
 
 
   <previous name="04-Rooms">Rooms</previous>
+  <next name="06-OSC">OSC</next>
 
   <parent name="00-ch-index">Collab-Hub Tutorials</parent>
   <indexinfo category="Basics" title="Hello">Push and Publish Modes</indexinfo>
